@@ -1,0 +1,86 @@
+{
+  "data": {
+    "scan_id": "01M8E7HM7V6P959ESNHBJV1SEB",
+    "status": "completed",
+    "outcome": "identified",
+    "confidence_band": "medium",
+    "candidates": [
+      {
+        "rank": 1,
+        "species": {
+          "id": "01M8E7HJPHKB8C85K7RBS4WX1V",
+          "scientific_name": "Hampala macrolepidota",
+          "names": {
+            "en": "Hampala barb",
+            "ms": "Sebarau"
+          },
+          "family": null,
+          "water_types": [
+            "freshwater"
+          ],
+          "rarity": {
+            "code": "uncommon",
+            "name": "Uncommon",
+            "sort_order": 2,
+            "color": "#2FBF71",
+            "foil": "sheen",
+            "reveal_animation": "standard"
+          },
+          "thumbnail_url": null,
+          "card": null,
+          "user_state": null
+        },
+        "confidence": 0.57,
+        "reasons": [
+          "dark band"
+        ]
+      },
+      {
+        "rank": 2,
+        "species": {
+          "id": "01M8E7HJPNF3T75TXZSRKY3WKY",
+          "scientific_name": "Barbonymus schwanenfeldii",
+          "names": {
+            "en": "Tinfoil barb",
+            "ms": "Lampam sungai"
+          },
+          "family": null,
+          "water_types": [
+            "freshwater"
+          ],
+          "rarity": {
+            "code": "common",
+            "name": "Common",
+            "sort_order": 1,
+            "color": "#9AA5B1",
+            "foil": "none",
+            "reveal_animation": "standard"
+          },
+          "thumbnail_url": null,
+          "card": null,
+          "user_state": null
+        },
+        "confidence": 0.5,
+        "reasons": []
+      }
+    ],
+    "preselected_species_id": null,
+    "flags": [],
+    "expected_after": null,
+    "poll_after_ms": null,
+    "error_code": null,
+    "encounter_id": null,
+    "captured_at": "2026-11-27T10:01:49+00:00",
+    "image": {
+      "thumb": {
+        "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HM5VGED6Y29X8Q9WB0PM/thumb.webp?expiration=1795795609",
+        "expires_at": "2026-11-27T16:06:49+00:00"
+      },
+      "card": {
+        "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HM5VGED6Y29X8Q9WB0PM/card.webp?expiration=1795774909",
+        "expires_at": "2026-11-27T10:21:49+00:00"
+      }
+    },
+    "created_at": "2026-11-27T10:06:49+00:00"
+  }
+}

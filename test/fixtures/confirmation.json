@@ -1,0 +1,78 @@
+{
+  "data": {
+    "encounter": {
+      "id": "01M8E7HKZA700Y640TH49PFE5P",
+      "status": "confirmed",
+      "species": {
+        "id": "01M8E7HJNQ2HTESF9CGYR0PPPG",
+        "scientific_name": "Channa micropeltes",
+        "names": {
+          "en": "Giant snakehead",
+          "ms": "Toman"
+        },
+        "family": null,
+        "water_types": [
+          "freshwater"
+        ],
+        "rarity": {
+          "code": "rare",
+          "name": "Rare",
+          "sort_order": 3,
+          "color": "#2D7FF9",
+          "foil": "holo",
+          "reveal_animation": "rare"
+        },
+        "thumbnail_url": null,
+        "card": null,
+        "user_state": null
+      },
+      "identification_source": "ai_confirmed",
+      "is_verified": true,
+      "confidence_band": "high",
+      "decision": "undecided",
+      "collect_eligible": true,
+      "encounter_type": "catch",
+      "physical_outcome": null,
+      "caught_at": "2026-11-27T10:01:48+00:00",
+      "length_cm": null,
+      "weight_kg": null,
+      "method": null,
+      "region": null,
+      "trip_id": null,
+      "photo": {
+        "thumb": {
+          "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HKGQSX2S3ZDHKWF858ZN/thumb.webp?expiration=1795795609",
+          "expires_at": "2026-11-27T16:06:49+00:00"
+        },
+        "card": {
+          "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HKGQSX2S3ZDHKWF858ZN/card.webp?expiration=1795774909",
+          "expires_at": "2026-11-27T10:21:49+00:00"
+        }
+      },
+      "tackle_notes": null,
+      "notes": null,
+      "location": {
+        "lat": 3.1,
+        "lng": 101.6,
+        "accuracy_m": null
+      },
+      "location_visibility": "private",
+      "photos": [
+        {
+          "id": "01M8E7HKGQSX2S3ZDHKWF858ZN",
+          "thumb": {
+            "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HKGQSX2S3ZDHKWF858ZN/thumb.webp?expiration=1795795609",
+            "expires_at": "2026-11-27T16:06:49+00:00"
+          },
+          "card": {
+            "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HKGQSX2S3ZDHKWF858ZN/card.webp?expiration=1795774909",
+            "expires_at": "2026-11-27T10:21:49+00:00"
+          }
+        }
+      ],
+      "legal_notice": null
+    },
+    "collect_eligible": true,
+    "legal_notice": null
+  }
+}

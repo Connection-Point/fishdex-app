@@ -1,0 +1,7 @@
+{
+  "type": "https://fishdex.app/problems/ai-temporarily-unavailable",
+  "title": "Service Unavailable",
+  "status": 503,
+  "detail": "Fish identification is paused right now. Your photo is safe on your phone — try again later.",
+  "code": "ai_temporarily_unavailable"
+}

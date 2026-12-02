@@ -240,4 +240,323 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get betaBadge => 'Beta tertutup';
+
+  @override
+  String get scanTakePhoto => 'Ambil gambar';
+
+  @override
+  String get scanFromGallery => 'Pilih dari galeri';
+
+  @override
+  String get scanTips => 'Letakkan ikan mendatar dan ambil dari sisi, dengan seluruh badan dan ekor dalam bingkai.';
+
+  @override
+  String get scanPreparing => 'Menyediakan gambar…';
+
+  @override
+  String get scanUploading => 'Memuat naik…';
+
+  @override
+  String get scanIdentifying => 'Mengenal pasti ikan anda…';
+
+  @override
+  String get scanIdentifyingHint => 'Ini boleh mengambil masa sehingga seminit.';
+
+  @override
+  String get scanPendingTitle => 'Menunggu untuk dimuat naik';
+
+  @override
+  String get scanPendingHint => 'Disimpan dalam telefon anda. Gambar akan dimuat naik apabila anda kembali dalam talian.';
+
+  @override
+  String get scanRetryUploads => 'Muat naik sekarang';
+
+  @override
+  String get scanRecentTitle => 'Imbasan terkini';
+
+  @override
+  String get scanQueuedOffline => 'Tiada sambungan. Gambar anda disimpan dan akan dimuat naik kemudian.';
+
+  @override
+  String scanQuotaReached(String time) {
+    return 'Anda telah menggunakan semua imbasan hari ini. Gambar anda disimpan — cuba lagi selepas $time.';
+  }
+
+  @override
+  String statusWaitingCapacity(String time) {
+    return 'AI kami telah mencapai had percuma hari ini. Keputusan anda akan siap selepas $time.';
+  }
+
+  @override
+  String get statusFailed => 'Kami tidak dapat mengenal pasti gambar ini. Sila cuba gambar lain.';
+
+  @override
+  String get statusTimedOut => 'Imbasan ini mengambil masa terlalu lama. Sila cuba lagi.';
+
+  @override
+  String get statusRejected => 'Gambar ini tidak boleh digunakan. Sila ambil gambar lain.';
+
+  @override
+  String get statusQueued => 'Menunggu';
+
+  @override
+  String get statusIdentified => 'Dikenal pasti';
+
+  @override
+  String get statusNeedsAnswer => 'Perlukan jawapan anda';
+
+  @override
+  String get outcomeNoFish => 'Kami tidak menjumpai ikan dalam gambar ini.';
+
+  @override
+  String get outcomeNoFishHint => 'Cuba lagi dengan seluruh ikan kelihatan.';
+
+  @override
+  String get outcomeNotInCatalogue => 'Ikan ini belum ada dalam katalog FishDex.';
+
+  @override
+  String get outcomeNotInCatalogueHint =>
+      'Jika anda tahu ikan apa, cari dalam katalog. Jika tidak, ia disimpan dalam jurnal anda sebagai tidak dikenal pasti.';
+
+  @override
+  String get resultHighQuestion => 'Adakah ini ikan anda?';
+
+  @override
+  String get resultYes => 'Ya, betul';
+
+  @override
+  String get resultNo => 'Bukan, ikan lain';
+
+  @override
+  String get resultPickTitle => 'Yang mana satu?';
+
+  @override
+  String get resultPickHint => 'Bandingkan dengan gambar anda dan pilih yang paling sepadan.';
+
+  @override
+  String get resultSearchCatalogue => 'Cari dalam katalog';
+
+  @override
+  String get resultNotSure => 'Saya tidak pasti';
+
+  @override
+  String get resultNotListed => 'Tiada dalam senarai';
+
+  @override
+  String get resultAlreadyConfirmed => 'Anda sudah menjawab imbasan ini.';
+
+  @override
+  String get resultContinue => 'Teruskan';
+
+  @override
+  String get bandHigh => 'Padanan kuat';
+
+  @override
+  String get bandMedium => 'Mungkin padan';
+
+  @override
+  String get bandLow => 'Tidak pasti';
+
+  @override
+  String get scanAnother => 'Imbas ikan lain';
+
+  @override
+  String get decisionTitle => 'Simpan dalam FishDex anda?';
+
+  @override
+  String get decisionCollect => 'Kumpul';
+
+  @override
+  String get decisionCollectHint => 'Tambah kad ke FishDex anda.';
+
+  @override
+  String get decisionRelease => 'Lepaskan';
+
+  @override
+  String get decisionReleaseHint => 'Rekod sebagai dilihat. Anda masih boleh mengumpulnya kemudian.';
+
+  @override
+  String get decisionNotEligible => 'Disimpan dalam jurnal anda.';
+
+  @override
+  String get decisionNotEligibleHint => 'Hanya ikan yang disahkan daripada gambar sebenar boleh dikumpul.';
+
+  @override
+  String get decisionReleased => 'Dilepaskan! Ia ditanda sebagai dilihat dalam FishDex anda.';
+
+  @override
+  String get revealNewSpecies => 'Spesies baharu!';
+
+  @override
+  String revealCollectedTimes(int count) {
+    return 'Dikumpul ×$count';
+  }
+
+  @override
+  String get revealTapToFlip => 'Ketik kad';
+
+  @override
+  String get done => 'Selesai';
+
+  @override
+  String get pressBackAgainToExit => 'Tekan kembali sekali lagi untuk keluar';
+
+  @override
+  String get journalFilterCatches => 'Tangkapan';
+
+  @override
+  String get journalFilterSightings => 'Dilihat';
+
+  @override
+  String get journalEmpty => 'Garis masa anda masih kosong. Imbas ikan untuk merekod tangkapan pertama.';
+
+  @override
+  String get journalEmptyFiltered => 'Belum ada apa-apa di sini.';
+
+  @override
+  String get typeCaught => 'Ditangkap';
+
+  @override
+  String get typeSeen => 'Dilihat';
+
+  @override
+  String get unidentifiedFish => 'Ikan belum dikenal pasti';
+
+  @override
+  String get dayPartDawn => 'Subuh';
+
+  @override
+  String get dayPartMorning => 'Pagi';
+
+  @override
+  String get dayPartAfternoon => 'Tengah hari';
+
+  @override
+  String get dayPartEvening => 'Petang';
+
+  @override
+  String get dayPartNight => 'Malam';
+
+  @override
+  String get catchDetails => 'Butiran tangkapan';
+
+  @override
+  String get sightingDetails => 'Butiran penampakan';
+
+  @override
+  String get entryTypeQuestion => 'Anda tangkap atau sekadar nampak?';
+
+  @override
+  String get fieldWhen => 'Bila';
+
+  @override
+  String get fieldTimeOfDay => 'Waktu';
+
+  @override
+  String get fieldPlace => 'Lokasi';
+
+  @override
+  String get fieldSightedAt => 'Dilihat di';
+
+  @override
+  String get fieldPlaceHint => 'cth. Tasik Kenyir, Jeti Pulau Tuba';
+
+  @override
+  String get fieldWeight => 'Berat';
+
+  @override
+  String get fieldWeightKg => 'Berat (kg)';
+
+  @override
+  String get fieldLength => 'Panjang';
+
+  @override
+  String get fieldLengthCm => 'Panjang (cm)';
+
+  @override
+  String get fieldMethod => 'Kaedah';
+
+  @override
+  String get fieldRod => 'Joran';
+
+  @override
+  String get fieldReel => 'Kekili';
+
+  @override
+  String get fieldLure => 'Gewang / umpan';
+
+  @override
+  String get fieldNotes => 'Catatan';
+
+  @override
+  String get gearTitle => 'Peralatan';
+
+  @override
+  String get methodCastingLure => 'Casting gewang';
+
+  @override
+  String get methodBait => 'Umpan';
+
+  @override
+  String get methodFly => 'Fly';
+
+  @override
+  String get methodJigging => 'Jigging';
+
+  @override
+  String get methodTrolling => 'Tunda';
+
+  @override
+  String get methodNet => 'Jaring';
+
+  @override
+  String get methodHandline => 'Tangan';
+
+  @override
+  String get methodOther => 'Lain-lain';
+
+  @override
+  String get useMyLocation => 'Pin lokasi semasa saya';
+
+  @override
+  String get locationPinned => 'Pin GPS disimpan · hanya anda boleh lihat';
+
+  @override
+  String get locationRemove => 'Buang pin';
+
+  @override
+  String get locationDenied => 'Kebenaran lokasi ditolak.';
+
+  @override
+  String get locationOff => 'Hidupkan lokasi untuk pin tempat ini.';
+
+  @override
+  String get locationFailed => 'Tidak dapat lokasi anda. Cuba lagi di kawasan terbuka.';
+
+  @override
+  String get invalidNumber => 'Masukkan nombor';
+
+  @override
+  String get edit => 'Sunting';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get saved => 'Disimpan';
+
+  @override
+  String get addDetails => 'Tambah butiran';
+
+  @override
+  String get noDetailsYet => 'Belum ada butiran. Tambah lokasi, waktu dan peralatan yang digunakan.';
+
+  @override
+  String get scanTypeCaught => 'Saya tangkap';
+
+  @override
+  String get scanTypeSeen => 'Saya nampak';
+
+  @override
+  String get photoNotAvailable => 'Tiada gambar untuk rekod ini';
 }

@@ -146,7 +146,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(l.noAccount, style: const TextStyle(color: FdColors.mist)),
-                  TextButton(key: const Key('login.toRegister'), onPressed: () => context.go('/register'), child: Text(l.createAccount)),
+                  TextButton(key: const Key('login.toRegister'), onPressed: () => context.push('/register'), child: Text(l.createAccount)),
                 ],
               ),
             ],

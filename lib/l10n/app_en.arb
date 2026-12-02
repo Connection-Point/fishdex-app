@@ -6,7 +6,6 @@
   "navJournal": "Journal",
   "navCatalogue": "Catalogue",
   "navProfile": "Profile",
-
   "loginTitle": "Welcome back, angler",
   "loginSubtitle": "Catch it. Scan it. Collect it.",
   "email": "Email",
@@ -24,12 +23,10 @@
   "handleHelp": "Letters, numbers and _ only. Others will see this.",
   "passwordHelp": "At least 8 characters.",
   "resetSent": "If an account exists for that email, a reset link is on its way.",
-
   "required": "Required",
   "invalidEmail": "Enter a valid email",
   "passwordTooShort": "At least 8 characters",
   "invalidHandle": "3–30 letters, numbers or _",
-
   "searchHint": "Search toman, haruan, Channa…",
   "filterAll": "All",
   "freshwater": "Freshwater",
@@ -43,7 +40,6 @@
   "noSpeciesFound": "No fish match that search.",
   "loadError": "Couldn't load. Check your connection.",
   "retry": "Retry",
-
   "stateUnseen": "Not yet found",
   "stateSeen": "Seen",
   "stateCollected": "Collected",
@@ -60,7 +56,6 @@
   "protectedSpecies": "Protected species",
   "rarityNote": "Rarity shows how hard a fish is to find — not how endangered it is.",
   "allStates": "Recorded across Malaysia",
-
   "consentTitle": "Before your first scan",
   "consentBody": "FishDex is in closed beta. Fish photos you scan are sent to Google's Gemini AI on its free tier, where Google may use them to improve its products and people may review them.",
   "consentPoint1": "Photograph the fish — avoid faces, car plates and documents.",
@@ -68,20 +63,152 @@
   "consentPoint3": "You can delete your account and photos at any time.",
   "consentAccept": "I understand — enable scanning",
   "consentLater": "Not now",
-
   "comingSoon": "Coming in the next beta build",
   "scanIntro": "Point your camera at a fish to identify it and add it to your FishDex.",
   "enableScanning": "Enable AI scanning",
   "scanningEnabled": "AI scanning is enabled",
-
   "language": "Language",
   "scansToday": "Scans today",
   "scansLeft": "{remaining} of {limit} left",
-  "@scansLeft": {"placeholders": {"remaining": {"type": "int"}, "limit": {"type": "int"}}},
+  "@scansLeft": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "signOut": "Sign out",
   "deleteAccount": "Delete account",
   "deleteAccountBody": "Your account, photos and collection will be permanently deleted after 30 days. Signing in again before then cancels the deletion.",
   "deleteAccountConfirm": "Delete my account",
   "cancel": "Cancel",
-  "betaBadge": "Closed beta"
+  "betaBadge": "Closed beta",
+  "scanTakePhoto": "Take a photo",
+  "scanFromGallery": "Choose from gallery",
+  "scanTips": "Lay the fish flat and shoot it side-on, with the whole body and tail in the frame.",
+  "scanPreparing": "Preparing photo…",
+  "scanUploading": "Uploading…",
+  "scanIdentifying": "Identifying your fish…",
+  "scanIdentifyingHint": "This can take up to a minute.",
+  "scanPendingTitle": "Waiting to upload",
+  "scanPendingHint": "Saved on your phone. They upload when you're back online.",
+  "scanRetryUploads": "Upload now",
+  "scanRecentTitle": "Recent scans",
+  "scanQueuedOffline": "No connection. Your photo is saved and will upload later.",
+  "scanQuotaReached": "You've used today's scans. Your photo is saved — try again after {time}.",
+  "@scanQuotaReached": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusWaitingCapacity": "Our AI has reached today's free limit. Your result will be ready after {time}.",
+  "@statusWaitingCapacity": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusFailed": "We couldn't identify this photo. Please try another one.",
+  "statusTimedOut": "This scan took too long. Please try again.",
+  "statusRejected": "This photo can't be used. Please take another one.",
+  "statusQueued": "Waiting",
+  "statusIdentified": "Identified",
+  "statusNeedsAnswer": "Needs your answer",
+  "outcomeNoFish": "We couldn't find a fish in this photo.",
+  "outcomeNoFishHint": "Try again with the whole fish in view.",
+  "outcomeNotInCatalogue": "This fish isn't in the FishDex catalogue yet.",
+  "outcomeNotInCatalogueHint": "If you know what it is, search the catalogue. Otherwise it's saved to your journal as unidentified.",
+  "resultHighQuestion": "Is this your fish?",
+  "resultYes": "Yes, that's it",
+  "resultNo": "No, it's something else",
+  "resultPickTitle": "Which one is it?",
+  "resultPickHint": "Compare with your photo and pick the best match.",
+  "resultSearchCatalogue": "Search the catalogue",
+  "resultNotSure": "I'm not sure",
+  "resultNotListed": "It's not listed",
+  "resultAlreadyConfirmed": "You've already answered this scan.",
+  "resultContinue": "Continue",
+  "bandHigh": "Strong match",
+  "bandMedium": "Possible match",
+  "bandLow": "Uncertain",
+  "scanAnother": "Scan another fish",
+  "decisionTitle": "Keep it in your FishDex?",
+  "decisionCollect": "Collect",
+  "decisionCollectHint": "Add the card to your FishDex.",
+  "decisionRelease": "Release",
+  "decisionReleaseHint": "Log it as seen. You can still collect it later.",
+  "decisionNotEligible": "Saved to your journal.",
+  "decisionNotEligibleHint": "Only fish confirmed from a real photo can be collected.",
+  "decisionReleased": "Released! It's marked as seen in your FishDex.",
+  "revealNewSpecies": "New species!",
+  "revealCollectedTimes": "Collected ×{count}",
+  "@revealCollectedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "revealTapToFlip": "Tap the card",
+  "done": "Done",
+  "pressBackAgainToExit": "Press back again to exit",
+  "journalFilterCatches": "Catches",
+  "journalFilterSightings": "Sightings",
+  "journalEmpty": "Your timeline is empty. Scan a fish to log your first catch.",
+  "journalEmptyFiltered": "Nothing here yet.",
+  "typeCaught": "Caught",
+  "typeSeen": "Seen",
+  "unidentifiedFish": "Unidentified fish",
+  "dayPartDawn": "Dawn",
+  "dayPartMorning": "Morning",
+  "dayPartAfternoon": "Afternoon",
+  "dayPartEvening": "Evening",
+  "dayPartNight": "Night",
+  "catchDetails": "Catch details",
+  "sightingDetails": "Sighting details",
+  "entryTypeQuestion": "Did you catch it or just see it?",
+  "fieldWhen": "When",
+  "fieldTimeOfDay": "Time of day",
+  "fieldPlace": "Place",
+  "fieldSightedAt": "Sighted at",
+  "fieldPlaceHint": "e.g. Tasik Kenyir, Jeti Pulau Tuba",
+  "fieldWeight": "Weight",
+  "fieldWeightKg": "Weight (kg)",
+  "fieldLength": "Length",
+  "fieldLengthCm": "Length (cm)",
+  "fieldMethod": "Method",
+  "fieldRod": "Rod",
+  "fieldReel": "Reel",
+  "fieldLure": "Lure / bait",
+  "fieldNotes": "Notes",
+  "gearTitle": "Gear",
+  "methodCastingLure": "Lure casting",
+  "methodBait": "Bait",
+  "methodFly": "Fly",
+  "methodJigging": "Jigging",
+  "methodTrolling": "Trolling",
+  "methodNet": "Net",
+  "methodHandline": "Handline",
+  "methodOther": "Other",
+  "useMyLocation": "Pin my current location",
+  "locationPinned": "GPS pin saved · only you can see it",
+  "locationRemove": "Remove pin",
+  "locationDenied": "Location permission was denied.",
+  "locationOff": "Turn on location to pin this spot.",
+  "locationFailed": "Couldn't get your location. Try again outside.",
+  "invalidNumber": "Enter a number",
+  "edit": "Edit",
+  "save": "Save",
+  "saved": "Saved",
+  "addDetails": "Add details",
+  "noDetailsYet": "No details yet. Add the place, time and gear you used.",
+  "scanTypeCaught": "I caught it",
+  "scanTypeSeen": "I saw it",
+  "photoNotAvailable": "No photo for this entry"
 }

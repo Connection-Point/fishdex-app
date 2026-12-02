@@ -68,7 +68,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return AuthScaffold(
       title: l.registerTitle,
       subtitle: l.loginSubtitle,
-      onBack: () => context.go('/login'),
+      onBack: () => _backToLogin(context),
       child: Form(
         key: _form,
         child: AutofillGroup(
@@ -127,7 +127,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(l.haveAccount, style: const TextStyle(color: FdColors.mist)),
-                  TextButton(onPressed: () => context.go('/login'), child: Text(l.signIn)),
+                  TextButton(onPressed: () => _backToLogin(context), child: Text(l.signIn)),
                 ],
               ),
             ],
@@ -137,3 +137,6 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     );
   }
 }
+
+/// Sign-up is pushed on top of sign-in, so going back pops; opened directly, it replaces.
+void _backToLogin(BuildContext context) => context.canPop() ? context.pop() : context.go('/login');

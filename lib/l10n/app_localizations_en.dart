@@ -240,4 +240,323 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get betaBadge => 'Closed beta';
+
+  @override
+  String get scanTakePhoto => 'Take a photo';
+
+  @override
+  String get scanFromGallery => 'Choose from gallery';
+
+  @override
+  String get scanTips => 'Lay the fish flat and shoot it side-on, with the whole body and tail in the frame.';
+
+  @override
+  String get scanPreparing => 'Preparing photo…';
+
+  @override
+  String get scanUploading => 'Uploading…';
+
+  @override
+  String get scanIdentifying => 'Identifying your fish…';
+
+  @override
+  String get scanIdentifyingHint => 'This can take up to a minute.';
+
+  @override
+  String get scanPendingTitle => 'Waiting to upload';
+
+  @override
+  String get scanPendingHint => 'Saved on your phone. They upload when you\'re back online.';
+
+  @override
+  String get scanRetryUploads => 'Upload now';
+
+  @override
+  String get scanRecentTitle => 'Recent scans';
+
+  @override
+  String get scanQueuedOffline => 'No connection. Your photo is saved and will upload later.';
+
+  @override
+  String scanQuotaReached(String time) {
+    return 'You\'ve used today\'s scans. Your photo is saved — try again after $time.';
+  }
+
+  @override
+  String statusWaitingCapacity(String time) {
+    return 'Our AI has reached today\'s free limit. Your result will be ready after $time.';
+  }
+
+  @override
+  String get statusFailed => 'We couldn\'t identify this photo. Please try another one.';
+
+  @override
+  String get statusTimedOut => 'This scan took too long. Please try again.';
+
+  @override
+  String get statusRejected => 'This photo can\'t be used. Please take another one.';
+
+  @override
+  String get statusQueued => 'Waiting';
+
+  @override
+  String get statusIdentified => 'Identified';
+
+  @override
+  String get statusNeedsAnswer => 'Needs your answer';
+
+  @override
+  String get outcomeNoFish => 'We couldn\'t find a fish in this photo.';
+
+  @override
+  String get outcomeNoFishHint => 'Try again with the whole fish in view.';
+
+  @override
+  String get outcomeNotInCatalogue => 'This fish isn\'t in the FishDex catalogue yet.';
+
+  @override
+  String get outcomeNotInCatalogueHint =>
+      'If you know what it is, search the catalogue. Otherwise it\'s saved to your journal as unidentified.';
+
+  @override
+  String get resultHighQuestion => 'Is this your fish?';
+
+  @override
+  String get resultYes => 'Yes, that\'s it';
+
+  @override
+  String get resultNo => 'No, it\'s something else';
+
+  @override
+  String get resultPickTitle => 'Which one is it?';
+
+  @override
+  String get resultPickHint => 'Compare with your photo and pick the best match.';
+
+  @override
+  String get resultSearchCatalogue => 'Search the catalogue';
+
+  @override
+  String get resultNotSure => 'I\'m not sure';
+
+  @override
+  String get resultNotListed => 'It\'s not listed';
+
+  @override
+  String get resultAlreadyConfirmed => 'You\'ve already answered this scan.';
+
+  @override
+  String get resultContinue => 'Continue';
+
+  @override
+  String get bandHigh => 'Strong match';
+
+  @override
+  String get bandMedium => 'Possible match';
+
+  @override
+  String get bandLow => 'Uncertain';
+
+  @override
+  String get scanAnother => 'Scan another fish';
+
+  @override
+  String get decisionTitle => 'Keep it in your FishDex?';
+
+  @override
+  String get decisionCollect => 'Collect';
+
+  @override
+  String get decisionCollectHint => 'Add the card to your FishDex.';
+
+  @override
+  String get decisionRelease => 'Release';
+
+  @override
+  String get decisionReleaseHint => 'Log it as seen. You can still collect it later.';
+
+  @override
+  String get decisionNotEligible => 'Saved to your journal.';
+
+  @override
+  String get decisionNotEligibleHint => 'Only fish confirmed from a real photo can be collected.';
+
+  @override
+  String get decisionReleased => 'Released! It\'s marked as seen in your FishDex.';
+
+  @override
+  String get revealNewSpecies => 'New species!';
+
+  @override
+  String revealCollectedTimes(int count) {
+    return 'Collected ×$count';
+  }
+
+  @override
+  String get revealTapToFlip => 'Tap the card';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get pressBackAgainToExit => 'Press back again to exit';
+
+  @override
+  String get journalFilterCatches => 'Catches';
+
+  @override
+  String get journalFilterSightings => 'Sightings';
+
+  @override
+  String get journalEmpty => 'Your timeline is empty. Scan a fish to log your first catch.';
+
+  @override
+  String get journalEmptyFiltered => 'Nothing here yet.';
+
+  @override
+  String get typeCaught => 'Caught';
+
+  @override
+  String get typeSeen => 'Seen';
+
+  @override
+  String get unidentifiedFish => 'Unidentified fish';
+
+  @override
+  String get dayPartDawn => 'Dawn';
+
+  @override
+  String get dayPartMorning => 'Morning';
+
+  @override
+  String get dayPartAfternoon => 'Afternoon';
+
+  @override
+  String get dayPartEvening => 'Evening';
+
+  @override
+  String get dayPartNight => 'Night';
+
+  @override
+  String get catchDetails => 'Catch details';
+
+  @override
+  String get sightingDetails => 'Sighting details';
+
+  @override
+  String get entryTypeQuestion => 'Did you catch it or just see it?';
+
+  @override
+  String get fieldWhen => 'When';
+
+  @override
+  String get fieldTimeOfDay => 'Time of day';
+
+  @override
+  String get fieldPlace => 'Place';
+
+  @override
+  String get fieldSightedAt => 'Sighted at';
+
+  @override
+  String get fieldPlaceHint => 'e.g. Tasik Kenyir, Jeti Pulau Tuba';
+
+  @override
+  String get fieldWeight => 'Weight';
+
+  @override
+  String get fieldWeightKg => 'Weight (kg)';
+
+  @override
+  String get fieldLength => 'Length';
+
+  @override
+  String get fieldLengthCm => 'Length (cm)';
+
+  @override
+  String get fieldMethod => 'Method';
+
+  @override
+  String get fieldRod => 'Rod';
+
+  @override
+  String get fieldReel => 'Reel';
+
+  @override
+  String get fieldLure => 'Lure / bait';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get gearTitle => 'Gear';
+
+  @override
+  String get methodCastingLure => 'Lure casting';
+
+  @override
+  String get methodBait => 'Bait';
+
+  @override
+  String get methodFly => 'Fly';
+
+  @override
+  String get methodJigging => 'Jigging';
+
+  @override
+  String get methodTrolling => 'Trolling';
+
+  @override
+  String get methodNet => 'Net';
+
+  @override
+  String get methodHandline => 'Handline';
+
+  @override
+  String get methodOther => 'Other';
+
+  @override
+  String get useMyLocation => 'Pin my current location';
+
+  @override
+  String get locationPinned => 'GPS pin saved · only you can see it';
+
+  @override
+  String get locationRemove => 'Remove pin';
+
+  @override
+  String get locationDenied => 'Location permission was denied.';
+
+  @override
+  String get locationOff => 'Turn on location to pin this spot.';
+
+  @override
+  String get locationFailed => 'Couldn\'t get your location. Try again outside.';
+
+  @override
+  String get invalidNumber => 'Enter a number';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get addDetails => 'Add details';
+
+  @override
+  String get noDetailsYet => 'No details yet. Add the place, time and gear you used.';
+
+  @override
+  String get scanTypeCaught => 'I caught it';
+
+  @override
+  String get scanTypeSeen => 'I saw it';
+
+  @override
+  String get photoNotAvailable => 'No photo for this entry';
 }

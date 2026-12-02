@@ -1,0 +1,52 @@
+{
+  "data": {
+    "encounter": {
+      "id": "01M8E7HMPEMDQ4PRT0V7RVFPBK",
+      "status": "unidentified",
+      "species": null,
+      "identification_source": "user_selected",
+      "is_verified": false,
+      "confidence_band": "low",
+      "decision": "undecided",
+      "collect_eligible": false,
+      "encounter_type": "catch",
+      "physical_outcome": null,
+      "caught_at": "2026-11-27T10:01:49+00:00",
+      "length_cm": null,
+      "weight_kg": null,
+      "method": null,
+      "region": null,
+      "trip_id": null,
+      "photo": {
+        "thumb": {
+          "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HMKQCMKAQJQD0336E9TK/thumb.webp?expiration=1795795610",
+          "expires_at": "2026-11-27T16:06:50+00:00"
+        },
+        "card": {
+          "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HMKQCMKAQJQD0336E9TK/card.webp?expiration=1795774910",
+          "expires_at": "2026-11-27T10:21:50+00:00"
+        }
+      },
+      "tackle_notes": null,
+      "notes": null,
+      "location": null,
+      "location_visibility": "private",
+      "photos": [
+        {
+          "id": "01M8E7HMKQCMKAQJQD0336E9TK",
+          "thumb": {
+            "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HMKQCMKAQJQD0336E9TK/thumb.webp?expiration=1795795610",
+            "expires_at": "2026-11-27T16:06:50+00:00"
+          },
+          "card": {
+            "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HMKQCMKAQJQD0336E9TK/card.webp?expiration=1795774910",
+            "expires_at": "2026-11-27T10:21:50+00:00"
+          }
+        }
+      ],
+      "legal_notice": null
+    },
+    "collect_eligible": false,
+    "legal_notice": null
+  }
+}

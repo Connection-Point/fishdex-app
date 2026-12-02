@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:fishdex/app/app.dart';
 import 'package:fishdex/app/providers.dart';
+import 'package:fishdex/app/router.dart' show introEnabledProvider;
 import 'package:fishdex/core/api/api_exception.dart';
 import 'package:fishdex/core/storage/token_store.dart';
 import 'package:fishdex/features/auth/data/app_user.dart';
@@ -10,6 +11,13 @@ import 'package:fishdex/features/auth/data/auth_repository.dart';
 import 'package:fishdex/features/auth/data/google_auth.dart';
 import 'package:fishdex/features/catalogue/data/catalogue_repository.dart';
 import 'package:fishdex/features/catalogue/data/species.dart';
+import 'package:fishdex/features/journal/data/journal_models.dart';
+import 'package:fishdex/features/journal/data/journal_repository.dart';
+import 'package:fishdex/features/journal/data/location_source.dart';
+import 'package:fishdex/features/scan/data/pending_scan.dart';
+import 'package:fishdex/features/scan/data/photo_source.dart';
+import 'package:fishdex/features/scan/data/scan_models.dart';
+import 'package:fishdex/features/scan/data/scan_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Size;
@@ -116,7 +124,181 @@ class FixtureCatalogueRepository implements CatalogueRepository {
   Future<List<Family>> families() async => (fixture('families')['data'] as List).cast<Map<String, dynamic>>().map(Family.fromJson).toList();
 }
 
-Future<void> pumpApp(WidgetTester tester, {required FakeAuthRepository auth, CatalogueRepository? catalogue}) async {
+/// Scan fixture with signed photo URLs removed (no network images in widget tests).
+Map<String, dynamic> scanFixture(String name) {
+  final data = Map<String, dynamic>.from(fixture(name)['data'] as Map);
+  void strip(Map<String, dynamic> m) {
+    m.remove('image');
+    m.remove('photo');
+    m.remove('photos');
+  }
+
+  strip(data);
+  if (data['encounter'] is Map) strip(data['encounter'] as Map<String, dynamic>);
+  return data;
+}
+
+class FakePhotoSource implements PhotoSource {
+  bool cancel = false;
+  int picks = 0;
+
+  @override
+  Future<PreparedPhoto?> pick(PhotoOrigin origin) async {
+    picks++;
+    if (cancel) return null;
+    final file = File('${Directory.systemTemp.path}/fishdex_test_${DateTime.now().microsecondsSinceEpoch}.jpg')
+      ..writeAsBytesSync([0xFF, 0xD8, 0xFF]);
+    return PreparedPhoto(file.path, DateTime.utc(2026, 11, 27, 8));
+  }
+}
+
+/// Scripted backend: set [scanAfterPoll] to the fixture the poll should return.
+class FakeScanRepository implements ScanRepository {
+  String scanAfterPoll = 'scan_high';
+  ApiException? uploadError;
+  final uploads = <String>[];
+  final uploadTypes = <String>[];
+  final confirmations = <Map<String, dynamic>>[];
+  final decisions = <String>[];
+
+  @override
+  Future<ScanResult> upload(PendingScan scan) async {
+    uploads.add(scan.idempotencyKey);
+    uploadTypes.add(scan.encounterType);
+    if (uploadError != null) throw uploadError!;
+    return ScanResult.fromJson(scanFixture('scan_accepted'));
+  }
+
+  @override
+  Future<ScanResult> get(String scanId) async => ScanResult.fromJson(scanFixture(scanAfterPoll));
+
+  @override
+  Future<List<ScanResult>> recent({int limit = 10}) async => [];
+
+  @override
+  Future<ConfirmationResult> confirm(String scanId, ScanChoice choice, {required String idempotencyKey}) async {
+    confirmations.add(choice.toJson());
+    return ConfirmationResult.fromJson(scanFixture(choice is Unsure ? 'confirmation_unsure' : 'confirmation'));
+  }
+
+  @override
+  Future<Encounter> encounter(String encounterId) async =>
+      Encounter.fromJson(scanFixture('confirmation')['encounter'] as Map<String, dynamic>);
+
+  @override
+  Future<DecisionResult> decide(String encounterId, String decision, {required String idempotencyKey}) async {
+    decisions.add(decision);
+    return DecisionResult.fromJson(scanFixture(decision == 'collect' ? 'decision_collect' : 'decision_release'));
+  }
+}
+
+/// In-memory journal seeded from the captured encounter fixtures (photos stripped).
+class FakeJournalRepository implements JournalRepository {
+  FakeJournalRepository({bool empty = false}) {
+    if (empty) return;
+    final list = (fixture('encounter_list')['data'] as List).cast<Map<String, dynamic>>();
+    final detail = Map<String, dynamic>.from(fixture('encounter_detail')['data'] as Map);
+    for (final e in list) {
+      final full = e['id'] == detail['id']
+          ? detail
+          : {
+              ...e,
+              'gear': {'rod': null, 'reel': null, 'lure': null},
+              'notes': null,
+              'location': null,
+              'photos': <dynamic>[],
+            };
+      entries.add(
+        Map<String, dynamic>.from(full)
+          ..remove('photo')
+          ..remove('photos'),
+      );
+    }
+  }
+
+  final entries = <Map<String, dynamic>>[];
+  final listCalls = <JournalFilter>[];
+  final updates = <Map<String, dynamic>>[];
+
+  static const _catchOnly = ['weight_kg', 'length_cm', 'gear_rod', 'gear_reel', 'gear_lure'];
+
+  @override
+  Future<Page<JournalEntry>> list({JournalFilter filter = JournalFilter.all, String? cursor, int limit = 20}) async {
+    listCalls.add(filter);
+    final items = entries.where((e) => filter.apiType == null || e['encounter_type'] == filter.apiType);
+    return Page(items.map((e) => JournalEntry.fromJson(Map<String, dynamic>.from(e)..remove('gear'))).toList(), null);
+  }
+
+  @override
+  Future<JournalEntry> get(String id) async => JournalEntry.fromJson(_find(id));
+
+  /// Unknown ids (e.g. an encounter just created by the scan flow) come from the scan fixtures.
+  Map<String, dynamic> _find(String id) {
+    final known = entries.where((e) => e['id'] == id).firstOrNull;
+    if (known != null) return known;
+    final scanned = Map<String, dynamic>.from(scanFixture('confirmation')['encounter'] as Map)
+      ..['id'] = id
+      ..['gear'] = {'rod': null, 'reel': null, 'lure': null};
+    entries.add(scanned);
+    return scanned;
+  }
+
+  @override
+  Future<JournalEntry> update(String id, Map<String, dynamic> changes) async {
+    updates.add(changes);
+    final e = _find(id);
+    final gear = Map<String, dynamic>.from(e['gear'] as Map);
+    changes.forEach((k, v) {
+      if (k.startsWith('gear_')) {
+        gear[k.substring(5)] = v;
+      } else if (k == 'time_of_day' || k == 'location_name' || k == 'notes' || k == 'encounter_type' || k == 'method') {
+        e[k] = v;
+      } else if (k == 'weight_kg' || k == 'length_cm') {
+        e[k] = v;
+      }
+    });
+    if (changes.containsKey('lat')) e['location'] = {'lat': changes['lat'], 'lng': changes['lng'], 'accuracy_m': changes['accuracy_m']};
+    if (changes['clear_location'] == true) e['location'] = null;
+    if (e['encounter_type'] == 'observation') {
+      for (final k in _catchOnly) {
+        if (k.startsWith('gear_')) {
+          gear[k.substring(5)] = null;
+        } else {
+          e[k] = null;
+        }
+      }
+      e['method'] = 'observation';
+    }
+    e['gear'] = gear;
+    return JournalEntry.fromJson(e);
+  }
+
+  @override
+  Future<GearSuggestions> gear() async => GearSuggestions.fromJson(fixture('encounter_gear')['data'] as Map<String, dynamic>);
+}
+
+class FakeLocationSource implements LocationSource {
+  LocationProblem? problem;
+
+  @override
+  Future<GeoPin> current() async {
+    if (problem != null) throw LocationException(problem!);
+    return const GeoPin(4.5841, 101.0829, 8);
+  }
+}
+
+Future<void> pumpApp(
+  WidgetTester tester, {
+  required FakeAuthRepository auth,
+  CatalogueRepository? catalogue,
+  ScanRepository? scans,
+  PhotoSource? photos,
+  PendingScanStore? pending,
+  JournalRepository? journal,
+  LocationSource? location,
+  bool intro = false,
+  bool settle = true,
+}) async {
   // Stops the looping foil animation so pumpAndSettle can settle.
   tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
   addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -132,9 +314,15 @@ Future<void> pumpApp(WidgetTester tester, {required FakeAuthRepository auth, Cat
         authRepositoryProvider.overrideWithValue(auth),
         googleAuthProvider.overrideWithValue(FakeGoogleAuth()),
         catalogueRepositoryProvider.overrideWithValue(catalogue ?? FixtureCatalogueRepository()),
+        introEnabledProvider.overrideWithValue(intro),
+        scanRepositoryProvider.overrideWithValue(scans ?? FakeScanRepository()),
+        photoSourceProvider.overrideWithValue(photos ?? FakePhotoSource()),
+        pendingScanStoreProvider.overrideWithValue(pending ?? MemoryPendingScanStore()),
+        journalRepositoryProvider.overrideWithValue(journal ?? FakeJournalRepository()),
+        locationSourceProvider.overrideWithValue(location ?? FakeLocationSource()),
       ],
       child: const FishDexApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) await tester.pumpAndSettle();
 }

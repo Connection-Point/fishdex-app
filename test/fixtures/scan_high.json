@@ -1,0 +1,86 @@
+{
+  "data": {
+    "scan_id": "01M8E7HKKJMPWKXAN14WWZ9HBN",
+    "status": "completed",
+    "outcome": "identified",
+    "confidence_band": "high",
+    "candidates": [
+      {
+        "rank": 1,
+        "species": {
+          "id": "01M8E7HJNQ2HTESF9CGYR0PPPG",
+          "scientific_name": "Channa micropeltes",
+          "names": {
+            "en": "Giant snakehead",
+            "ms": "Toman"
+          },
+          "family": null,
+          "water_types": [
+            "freshwater"
+          ],
+          "rarity": {
+            "code": "rare",
+            "name": "Rare",
+            "sort_order": 3,
+            "color": "#2D7FF9",
+            "foil": "holo",
+            "reveal_animation": "rare"
+          },
+          "thumbnail_url": null,
+          "card": null,
+          "user_state": null
+        },
+        "confidence": 0.88,
+        "reasons": [
+          "dark band"
+        ]
+      },
+      {
+        "rank": 2,
+        "species": {
+          "id": "01M8E7HJP4WG7CPC03TH29W7ZV",
+          "scientific_name": "Channa striata",
+          "names": {
+            "en": "Striped snakehead",
+            "ms": "Haruan"
+          },
+          "family": null,
+          "water_types": [
+            "freshwater"
+          ],
+          "rarity": {
+            "code": "common",
+            "name": "Common",
+            "sort_order": 1,
+            "color": "#9AA5B1",
+            "foil": "none",
+            "reveal_animation": "standard"
+          },
+          "thumbnail_url": null,
+          "card": null,
+          "user_state": null
+        },
+        "confidence": 0.39,
+        "reasons": []
+      }
+    ],
+    "preselected_species_id": "01M8E7HJNQ2HTESF9CGYR0PPPG",
+    "flags": [],
+    "expected_after": null,
+    "poll_after_ms": null,
+    "error_code": null,
+    "encounter_id": null,
+    "captured_at": "2026-11-27T10:01:48+00:00",
+    "image": {
+      "thumb": {
+        "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HKGQSX2S3ZDHKWF858ZN/thumb.webp?expiration=1795795609",
+        "expires_at": "2026-11-27T16:06:49+00:00"
+      },
+      "card": {
+        "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HKGQSX2S3ZDHKWF858ZN/card.webp?expiration=1795774909",
+        "expires_at": "2026-11-27T10:21:49+00:00"
+      }
+    },
+    "created_at": "2026-11-27T10:06:48+00:00"
+  }
+}

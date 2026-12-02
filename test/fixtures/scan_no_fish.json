@@ -1,0 +1,27 @@
+{
+  "data": {
+    "scan_id": "01M8E7HMF682JSYKFW8SGR11KT",
+    "status": "completed",
+    "outcome": "no_fish",
+    "confidence_band": null,
+    "candidates": [],
+    "preselected_species_id": null,
+    "flags": [],
+    "expected_after": null,
+    "poll_after_ms": null,
+    "error_code": null,
+    "encounter_id": null,
+    "captured_at": "2026-11-27T10:01:49+00:00",
+    "image": {
+      "thumb": {
+        "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HMCE27EX66TYZH0QQZ8R/thumb.webp?expiration=1795795609",
+        "expires_at": "2026-11-27T16:06:49+00:00"
+      },
+      "card": {
+        "url": "http://localhost:8000/u/01M8E7HJW3ADM173A9GBZX82JX/scan/2026/11/01M8E7HMCE27EX66TYZH0QQZ8R/card.webp?expiration=1795774909",
+        "expires_at": "2026-11-27T10:21:49+00:00"
+      }
+    },
+    "created_at": "2026-11-27T10:06:49+00:00"
+  }
+}

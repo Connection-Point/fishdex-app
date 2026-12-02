@@ -6,6 +6,11 @@ import '../features/auth/data/auth_repository.dart';
 import '../features/auth/data/google_auth.dart';
 import '../features/catalogue/data/catalogue_repository.dart';
 import '../features/config/remote_config.dart';
+import '../features/journal/data/journal_repository.dart';
+import '../features/journal/data/location_source.dart';
+import '../features/scan/data/pending_scan.dart';
+import '../features/scan/data/photo_source.dart';
+import '../features/scan/data/scan_repository.dart';
 
 /// Composition root. Tests override these with fakes.
 final tokenStoreProvider = Provider<TokenStore>((ref) => SecureTokenStore());
@@ -38,3 +43,13 @@ final remoteConfigProvider = FutureProvider<RemoteConfig>((ref) async {
   final body = await ref.watch(apiClientProvider).get('/app/config');
   return RemoteConfig.fromJson(body['data'] as Map<String, dynamic>);
 });
+
+final scanRepositoryProvider = Provider<ScanRepository>((ref) => ApiScanRepository(ref.watch(apiClientProvider)));
+
+final photoSourceProvider = Provider<PhotoSource>((ref) => DevicePhotoSource());
+
+final pendingScanStoreProvider = Provider<PendingScanStore>((ref) => FilePendingScanStore());
+
+final journalRepositoryProvider = Provider<JournalRepository>((ref) => ApiJournalRepository(ref.watch(apiClientProvider)));
+
+final locationSourceProvider = Provider<LocationSource>((ref) => DeviceLocationSource());

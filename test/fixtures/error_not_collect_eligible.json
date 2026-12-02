@@ -1,0 +1,7 @@
+{
+  "type": "https://fishdex.app/problems/not-collect-eligible",
+  "title": "Unprocessable Content",
+  "status": 422,
+  "detail": "Only confirmed fish can be collected or released.",
+  "code": "not_collect_eligible"
+}

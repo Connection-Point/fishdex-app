@@ -39,16 +39,29 @@ class ApiClient {
   String localeCode;
   void Function()? onUnauthenticated;
 
-  Future<Map<String, dynamic>> get(String path, {Map<String, dynamic>? query}) =>
-      _send(() => dio.get<dynamic>(path, queryParameters: _clean(query)));
-
-  Future<Map<String, dynamic>> post(String path, {Object? data, bool idempotent = false}) => _send(
-    () => dio.post<dynamic>(
+  /// [timeout] overrides the receive timeout, e.g. for a scan poll that runs the AI step inline.
+  Future<Map<String, dynamic>> get(String path, {Map<String, dynamic>? query, Duration? timeout}) => _send(
+    () => dio.get<dynamic>(
       path,
-      data: data,
-      options: Options(headers: {if (idempotent) 'Idempotency-Key': const Uuid().v4()}),
+      queryParameters: _clean(query),
+      options: Options(receiveTimeout: timeout),
     ),
   );
+
+  /// [idempotencyKey] keeps retries of the same action safe (e.g. an offline scan re-sent later);
+  /// with only [idempotent] a fresh key is generated per call.
+  Future<Map<String, dynamic>> post(String path, {Object? data, bool idempotent = false, String? idempotencyKey, Duration? timeout}) =>
+      _send(
+        () => dio.post<dynamic>(
+          path,
+          data: data,
+          options: Options(
+            receiveTimeout: timeout,
+            sendTimeout: timeout,
+            headers: {if (idempotencyKey != null || idempotent) 'Idempotency-Key': idempotencyKey ?? const Uuid().v4()},
+          ),
+        ),
+      );
 
   Future<Map<String, dynamic>> patch(String path, {Object? data}) => _send(() => dio.patch<dynamic>(path, data: data));
 

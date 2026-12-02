@@ -547,6 +547,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed beta'**
   String get betaBadge;
+
+  /// No description provided for @scanTakePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get scanTakePhoto;
+
+  /// No description provided for @scanFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get scanFromGallery;
+
+  /// No description provided for @scanTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay the fish flat and shoot it side-on, with the whole body and tail in the frame.'**
+  String get scanTips;
+
+  /// No description provided for @scanPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing photo…'**
+  String get scanPreparing;
+
+  /// No description provided for @scanUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading…'**
+  String get scanUploading;
+
+  /// No description provided for @scanIdentifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Identifying your fish…'**
+  String get scanIdentifying;
+
+  /// No description provided for @scanIdentifyingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take up to a minute.'**
+  String get scanIdentifyingHint;
+
+  /// No description provided for @scanPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to upload'**
+  String get scanPendingTitle;
+
+  /// No description provided for @scanPendingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on your phone. They upload when you\'re back online.'**
+  String get scanPendingHint;
+
+  /// No description provided for @scanRetryUploads.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload now'**
+  String get scanRetryUploads;
+
+  /// No description provided for @scanRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent scans'**
+  String get scanRecentTitle;
+
+  /// No description provided for @scanQueuedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your photo is saved and will upload later.'**
+  String get scanQueuedOffline;
+
+  /// No description provided for @scanQuotaReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used today\'s scans. Your photo is saved — try again after {time}.'**
+  String scanQuotaReached(String time);
+
+  /// No description provided for @statusWaitingCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Our AI has reached today\'s free limit. Your result will be ready after {time}.'**
+  String statusWaitingCapacity(String time);
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t identify this photo. Please try another one.'**
+  String get statusFailed;
+
+  /// No description provided for @statusTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'This scan took too long. Please try again.'**
+  String get statusTimedOut;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo can\'t be used. Please take another one.'**
+  String get statusRejected;
+
+  /// No description provided for @statusQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get statusQueued;
+
+  /// No description provided for @statusIdentified.
+  ///
+  /// In en, this message translates to:
+  /// **'Identified'**
+  String get statusIdentified;
+
+  /// No description provided for @statusNeedsAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your answer'**
+  String get statusNeedsAnswer;
+
+  /// No description provided for @outcomeNoFish.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find a fish in this photo.'**
+  String get outcomeNoFish;
+
+  /// No description provided for @outcomeNoFishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again with the whole fish in view.'**
+  String get outcomeNoFishHint;
+
+  /// No description provided for @outcomeNotInCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'This fish isn\'t in the FishDex catalogue yet.'**
+  String get outcomeNotInCatalogue;
+
+  /// No description provided for @outcomeNotInCatalogueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you know what it is, search the catalogue. Otherwise it\'s saved to your journal as unidentified.'**
+  String get outcomeNotInCatalogueHint;
+
+  /// No description provided for @resultHighQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this your fish?'**
+  String get resultHighQuestion;
+
+  /// No description provided for @resultYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, that\'s it'**
+  String get resultYes;
+
+  /// No description provided for @resultNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, it\'s something else'**
+  String get resultNo;
+
+  /// No description provided for @resultPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is it?'**
+  String get resultPickTitle;
+
+  /// No description provided for @resultPickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with your photo and pick the best match.'**
+  String get resultPickHint;
+
+  /// No description provided for @resultSearchCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Search the catalogue'**
+  String get resultSearchCatalogue;
+
+  /// No description provided for @resultNotSure.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not sure'**
+  String get resultNotSure;
+
+  /// No description provided for @resultNotListed.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s not listed'**
+  String get resultNotListed;
+
+  /// No description provided for @resultAlreadyConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve already answered this scan.'**
+  String get resultAlreadyConfirmed;
+
+  /// No description provided for @resultContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get resultContinue;
+
+  /// No description provided for @bandHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong match'**
+  String get bandHigh;
+
+  /// No description provided for @bandMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible match'**
+  String get bandMedium;
+
+  /// No description provided for @bandLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertain'**
+  String get bandLow;
+
+  /// No description provided for @scanAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another fish'**
+  String get scanAnother;
+
+  /// No description provided for @decisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it in your FishDex?'**
+  String get decisionTitle;
+
+  /// No description provided for @decisionCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get decisionCollect;
+
+  /// No description provided for @decisionCollectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the card to your FishDex.'**
+  String get decisionCollectHint;
+
+  /// No description provided for @decisionRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get decisionRelease;
+
+  /// No description provided for @decisionReleaseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Log it as seen. You can still collect it later.'**
+  String get decisionReleaseHint;
+
+  /// No description provided for @decisionNotEligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to your journal.'**
+  String get decisionNotEligible;
+
+  /// No description provided for @decisionNotEligibleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only fish confirmed from a real photo can be collected.'**
+  String get decisionNotEligibleHint;
+
+  /// No description provided for @decisionReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Released! It\'s marked as seen in your FishDex.'**
+  String get decisionReleased;
+
+  /// No description provided for @revealNewSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'New species!'**
+  String get revealNewSpecies;
+
+  /// No description provided for @revealCollectedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected ×{count}'**
+  String revealCollectedTimes(int count);
+
+  /// No description provided for @revealTapToFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the card'**
+  String get revealTapToFlip;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @journalFilterCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Catches'**
+  String get journalFilterCatches;
+
+  /// No description provided for @journalFilterSightings.
+  ///
+  /// In en, this message translates to:
+  /// **'Sightings'**
+  String get journalFilterSightings;
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your timeline is empty. Scan a fish to log your first catch.'**
+  String get journalEmpty;
+
+  /// No description provided for @journalEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet.'**
+  String get journalEmptyFiltered;
+
+  /// No description provided for @typeCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'Caught'**
+  String get typeCaught;
+
+  /// No description provided for @typeSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get typeSeen;
+
+  /// No description provided for @unidentifiedFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Unidentified fish'**
+  String get unidentifiedFish;
+
+  /// No description provided for @dayPartDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn'**
+  String get dayPartDawn;
+
+  /// No description provided for @dayPartMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get dayPartMorning;
+
+  /// No description provided for @dayPartAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Afternoon'**
+  String get dayPartAfternoon;
+
+  /// No description provided for @dayPartEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get dayPartEvening;
+
+  /// No description provided for @dayPartNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get dayPartNight;
+
+  /// No description provided for @catchDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Catch details'**
+  String get catchDetails;
+
+  /// No description provided for @sightingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Sighting details'**
+  String get sightingDetails;
+
+  /// No description provided for @entryTypeQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you catch it or just see it?'**
+  String get entryTypeQuestion;
+
+  /// No description provided for @fieldWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get fieldWhen;
+
+  /// No description provided for @fieldTimeOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of day'**
+  String get fieldTimeOfDay;
+
+  /// No description provided for @fieldPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get fieldPlace;
+
+  /// No description provided for @fieldSightedAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sighted at'**
+  String get fieldSightedAt;
+
+  /// No description provided for @fieldPlaceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Tasik Kenyir, Jeti Pulau Tuba'**
+  String get fieldPlaceHint;
+
+  /// No description provided for @fieldWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get fieldWeight;
+
+  /// No description provided for @fieldWeightKg.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get fieldWeightKg;
+
+  /// No description provided for @fieldLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get fieldLength;
+
+  /// No description provided for @fieldLengthCm.
+  ///
+  /// In en, this message translates to:
+  /// **'Length (cm)'**
+  String get fieldLengthCm;
+
+  /// No description provided for @fieldMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get fieldMethod;
+
+  /// No description provided for @fieldRod.
+  ///
+  /// In en, this message translates to:
+  /// **'Rod'**
+  String get fieldRod;
+
+  /// No description provided for @fieldReel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reel'**
+  String get fieldReel;
+
+  /// No description provided for @fieldLure.
+  ///
+  /// In en, this message translates to:
+  /// **'Lure / bait'**
+  String get fieldLure;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// No description provided for @gearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gear'**
+  String get gearTitle;
+
+  /// No description provided for @methodCastingLure.
+  ///
+  /// In en, this message translates to:
+  /// **'Lure casting'**
+  String get methodCastingLure;
+
+  /// No description provided for @methodBait.
+  ///
+  /// In en, this message translates to:
+  /// **'Bait'**
+  String get methodBait;
+
+  /// No description provided for @methodFly.
+  ///
+  /// In en, this message translates to:
+  /// **'Fly'**
+  String get methodFly;
+
+  /// No description provided for @methodJigging.
+  ///
+  /// In en, this message translates to:
+  /// **'Jigging'**
+  String get methodJigging;
+
+  /// No description provided for @methodTrolling.
+  ///
+  /// In en, this message translates to:
+  /// **'Trolling'**
+  String get methodTrolling;
+
+  /// No description provided for @methodNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get methodNet;
+
+  /// No description provided for @methodHandline.
+  ///
+  /// In en, this message translates to:
+  /// **'Handline'**
+  String get methodHandline;
+
+  /// No description provided for @methodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get methodOther;
+
+  /// No description provided for @useMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin my current location'**
+  String get useMyLocation;
+
+  /// No description provided for @locationPinned.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS pin saved · only you can see it'**
+  String get locationPinned;
+
+  /// No description provided for @locationRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove pin'**
+  String get locationRemove;
+
+  /// No description provided for @locationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission was denied.'**
+  String get locationDenied;
+
+  /// No description provided for @locationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location to pin this spot.'**
+  String get locationOff;
+
+  /// No description provided for @locationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Try again outside.'**
+  String get locationFailed;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get invalidNumber;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @addDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add details'**
+  String get addDetails;
+
+  /// No description provided for @noDetailsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No details yet. Add the place, time and gear you used.'**
+  String get noDetailsYet;
+
+  /// No description provided for @scanTypeCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'I caught it'**
+  String get scanTypeCaught;
+
+  /// No description provided for @scanTypeSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'I saw it'**
+  String get scanTypeSeen;
+
+  /// No description provided for @photoNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo for this entry'**
+  String get photoNotAvailable;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
