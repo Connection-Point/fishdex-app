@@ -559,4 +559,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoNotAvailable => 'No photo for this entry';
+
+  @override
+  String get shareTitle => 'Share';
+
+  @override
+  String get shareButton => 'Share to Instagram & more';
+
+  @override
+  String get shareStory => 'Story';
+
+  @override
+  String get sharePost => 'Post';
+
+  @override
+  String get shareStyleCard => 'Card';
+
+  @override
+  String get shareStylePhoto => 'Photo';
+
+  @override
+  String get shareNewSpecies => 'NEW SPECIES!';
+
+  @override
+  String get shareCollected => 'COLLECTED';
+
+  @override
+  String get shareFooter => 'Logged with FishDex';
+
+  @override
+  String shareCaption(String name) {
+    return 'My $name on FishDex 🎣 #FishDex #MancingMalaysia';
+  }
+
+  @override
+  String get sharePlaceHidden => 'Your fishing spot is hidden. Tap Place to show it.';
+
+  @override
+  String get shareFailed => 'Couldn\'t create the picture. Try again.';
+
+  @override
+  String get share => 'Share';
 }

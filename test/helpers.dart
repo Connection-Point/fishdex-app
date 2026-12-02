@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:fishdex/app/app.dart';
 import 'package:fishdex/app/providers.dart';
@@ -18,6 +19,7 @@ import 'package:fishdex/features/scan/data/pending_scan.dart';
 import 'package:fishdex/features/scan/data/photo_source.dart';
 import 'package:fishdex/features/scan/data/scan_models.dart';
 import 'package:fishdex/features/scan/data/scan_repository.dart';
+import 'package:fishdex/features/share/sharer.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Size;
@@ -287,6 +289,18 @@ class FakeLocationSource implements LocationSource {
   }
 }
 
+class FakeSharer implements Sharer {
+  final shared = <Uint8List>[];
+  final texts = <String>[];
+
+  @override
+  Future<bool> shareImage(Uint8List png, {required String text}) async {
+    shared.add(png);
+    texts.add(text);
+    return true;
+  }
+}
+
 Future<void> pumpApp(
   WidgetTester tester, {
   required FakeAuthRepository auth,
@@ -296,6 +310,7 @@ Future<void> pumpApp(
   PendingScanStore? pending,
   JournalRepository? journal,
   LocationSource? location,
+  Sharer? sharer,
   bool intro = false,
   bool settle = true,
 }) async {
@@ -320,6 +335,7 @@ Future<void> pumpApp(
         pendingScanStoreProvider.overrideWithValue(pending ?? MemoryPendingScanStore()),
         journalRepositoryProvider.overrideWithValue(journal ?? FakeJournalRepository()),
         locationSourceProvider.overrideWithValue(location ?? FakeLocationSource()),
+        sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
       ],
       child: const FishDexApp(),
     ),

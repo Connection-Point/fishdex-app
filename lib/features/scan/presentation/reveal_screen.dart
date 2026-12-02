@@ -10,6 +10,7 @@ import '../../../design_system/tokens.dart';
 import '../../../design_system/widgets/fish_card_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/data/species.dart';
+import '../../share/share_models.dart';
 import '../data/scan_models.dart';
 
 class RevealArgs {
@@ -37,6 +38,24 @@ class _RevealScreenState extends ConsumerState<RevealScreen> with TickerProvider
   Rarity? get _rarity => widget.args.result.reveal?.rarity ?? widget.args.species?.rarity;
 
   /// 1 (common) … 5 (legendary).
+  ShareContent _shareContent(String locale) {
+    final result = widget.args.result;
+    final species = result.encounter.species ?? widget.args.species;
+    return ShareContent(
+      scientificName: species?.scientificName ?? '',
+      primaryName: species?.names.primary(locale) ?? '',
+      secondaryName: species?.names.secondary(locale),
+      rarity: _rarity,
+      card: result.reveal?.card,
+      cardArtUrl: result.reveal?.card?.artUrl ?? species?.thumbnailUrl,
+      photoUrl: result.encounter.photo?.url,
+      collected: true,
+      isNewSpecies: result.isNewSpecies,
+      isCatch: result.encounter.encounterType != 'observation',
+      caughtAt: result.encounter.caughtAt,
+    );
+  }
+
   int get _tier => (_rarity?.sortOrder ?? 1).clamp(1, 5);
 
   @override
@@ -169,11 +188,23 @@ class _RevealScreenState extends ConsumerState<RevealScreen> with TickerProvider
                   : const SizedBox.shrink(),
             ),
             const Spacer(),
-            TextButton.icon(
-              key: const Key('reveal.addDetails'),
-              onPressed: () => context.push('/encounters/${widget.args.result.encounter.id}/edit'),
-              icon: const Icon(Icons.edit_note_rounded),
-              label: Text(l.addDetails),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                TextButton.icon(
+                  key: const Key('reveal.share'),
+                  onPressed: () => context.push('/share', extra: _shareContent(locale)),
+                  icon: const Icon(Icons.ios_share_rounded),
+                  label: Text(l.share),
+                ),
+                const SizedBox(width: FdSpace.sm),
+                TextButton.icon(
+                  key: const Key('reveal.addDetails'),
+                  onPressed: () => context.push('/encounters/${widget.args.result.encounter.id}/edit'),
+                  icon: const Icon(Icons.edit_note_rounded),
+                  label: Text(l.addDetails),
+                ),
+              ],
             ),
             Padding(
               padding: const EdgeInsets.all(FdSpace.lg),

@@ -210,5 +210,25 @@
   "noDetailsYet": "No details yet. Add the place, time and gear you used.",
   "scanTypeCaught": "I caught it",
   "scanTypeSeen": "I saw it",
-  "photoNotAvailable": "No photo for this entry"
+  "photoNotAvailable": "No photo for this entry",
+  "shareTitle": "Share",
+  "shareButton": "Share to Instagram & more",
+  "shareStory": "Story",
+  "sharePost": "Post",
+  "shareStyleCard": "Card",
+  "shareStylePhoto": "Photo",
+  "shareNewSpecies": "NEW SPECIES!",
+  "shareCollected": "COLLECTED",
+  "shareFooter": "Logged with FishDex",
+  "shareCaption": "My {name} on FishDex 🎣 #FishDex #MancingMalaysia",
+  "sharePlaceHidden": "Your fishing spot is hidden. Tap Place to show it.",
+  "shareFailed": "Couldn't create the picture. Try again.",
+  "share": "Share",
+  "@shareCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -18,6 +18,8 @@ import '../features/scan/presentation/decision_screen.dart';
 import '../features/scan/presentation/reveal_screen.dart';
 import '../features/scan/presentation/scan_home_screen.dart';
 import '../features/scan/presentation/scan_result_screen.dart';
+import '../features/share/share_models.dart';
+import '../features/share/share_screen.dart';
 import '../features/shell/home_shell.dart';
 import '../features/shell/placeholder_screens.dart';
 
@@ -89,6 +91,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/photo-viewer',
         redirect: (_, state) => state.extra is PhotoViewerArgs ? null : '/journal',
         builder: (_, state) => PhotoViewerScreen(args: state.extra! as PhotoViewerArgs),
+      ),
+      GoRoute(
+        path: '/share',
+        redirect: (_, state) => state.extra is ShareContent ? null : '/journal',
+        builder: (_, state) => ShareScreen(content: state.extra! as ShareContent),
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(shell: shell),

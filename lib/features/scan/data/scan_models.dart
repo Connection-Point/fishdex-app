@@ -166,6 +166,7 @@ class Encounter {
     required this.collectEligible,
     required this.identificationSource,
     this.encounterType = 'catch',
+    this.caughtAt,
     this.species,
     this.photo,
     this.legalNotice,
@@ -183,6 +184,7 @@ class Encounter {
   final String decision;
   final bool collectEligible;
   final String identificationSource;
+  final DateTime? caughtAt;
   final SpeciesSummary? species;
   final SignedUrl? photo;
   final ProtectionNotice? legalNotice;
@@ -198,6 +200,7 @@ class Encounter {
       collectEligible: j.boolean('collect_eligible'),
       identificationSource: j.str('identification_source'),
       encounterType: j.str('encounter_type', 'catch'),
+      caughtAt: j.date('caught_at'),
       species: species == null ? null : SpeciesSummary.fromJson(species),
       photo: SignedUrl.fromJson(j.obj('photo')?.obj('card')) ?? SignedUrl.fromJson(j.obj('photo')?.obj('thumb')),
       legalNotice: ProtectionNotice.fromJson(j.obj('legal_notice')),

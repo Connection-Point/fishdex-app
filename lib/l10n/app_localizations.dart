@@ -1171,6 +1171,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No photo for this entry'**
   String get photoNotAvailable;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareTitle;
+
+  /// No description provided for @shareButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share to Instagram & more'**
+  String get shareButton;
+
+  /// No description provided for @shareStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get shareStory;
+
+  /// No description provided for @sharePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get sharePost;
+
+  /// No description provided for @shareStyleCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get shareStyleCard;
+
+  /// No description provided for @shareStylePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get shareStylePhoto;
+
+  /// No description provided for @shareNewSpecies.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW SPECIES!'**
+  String get shareNewSpecies;
+
+  /// No description provided for @shareCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'COLLECTED'**
+  String get shareCollected;
+
+  /// No description provided for @shareFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged with FishDex'**
+  String get shareFooter;
+
+  /// No description provided for @shareCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'My {name} on FishDex 🎣 #FishDex #MancingMalaysia'**
+  String shareCaption(String name);
+
+  /// No description provided for @sharePlaceHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Your fishing spot is hidden. Tap Place to show it.'**
+  String get sharePlaceHidden;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the picture. Try again.'**
+  String get shareFailed;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

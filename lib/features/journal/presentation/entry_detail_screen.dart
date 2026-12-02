@@ -7,6 +7,7 @@ import '../../../design_system/tokens.dart';
 import '../../../design_system/widgets/feedback.dart';
 import '../../../design_system/widgets/rarity_badge.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../share/share_models.dart';
 import '../data/journal_models.dart';
 import '../journal_providers.dart';
 import 'entry_image.dart';
@@ -28,6 +29,14 @@ class EntryDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(entry.value == null ? l.navJournal : entryName(context, entry.value!)),
         actions: [
+          if (entry.hasValue)
+            IconButton(
+              key: const Key('entry.share'),
+              tooltip: l.share,
+              onPressed: () =>
+                  context.push('/share', extra: ShareContent.fromEntry(entry.value!, locale: Localizations.localeOf(context).languageCode)),
+              icon: const Icon(Icons.ios_share_rounded),
+            ),
           if (entry.hasValue)
             IconButton(key: const Key('entry.edit'), tooltip: l.edit, onPressed: edit, icon: const Icon(Icons.edit_rounded)),
         ],

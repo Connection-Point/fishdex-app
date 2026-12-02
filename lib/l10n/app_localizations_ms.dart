@@ -559,4 +559,45 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get photoNotAvailable => 'Tiada gambar untuk rekod ini';
+
+  @override
+  String get shareTitle => 'Kongsi';
+
+  @override
+  String get shareButton => 'Kongsi ke Instagram & lain-lain';
+
+  @override
+  String get shareStory => 'Story';
+
+  @override
+  String get sharePost => 'Post';
+
+  @override
+  String get shareStyleCard => 'Kad';
+
+  @override
+  String get shareStylePhoto => 'Gambar';
+
+  @override
+  String get shareNewSpecies => 'SPESIES BARU!';
+
+  @override
+  String get shareCollected => 'DIKUMPUL';
+
+  @override
+  String get shareFooter => 'Direkod dengan FishDex';
+
+  @override
+  String shareCaption(String name) {
+    return '$name saya di FishDex 🎣 #FishDex #MancingMalaysia';
+  }
+
+  @override
+  String get sharePlaceHidden => 'Lokasi port anda disembunyikan. Tekan Lokasi untuk tunjuk.';
+
+  @override
+  String get shareFailed => 'Gagal hasilkan gambar. Cuba lagi.';
+
+  @override
+  String get share => 'Kongsi';
 }

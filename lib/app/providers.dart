@@ -11,6 +11,7 @@ import '../features/journal/data/location_source.dart';
 import '../features/scan/data/pending_scan.dart';
 import '../features/scan/data/photo_source.dart';
 import '../features/scan/data/scan_repository.dart';
+import '../features/share/sharer.dart';
 
 /// Composition root. Tests override these with fakes.
 final tokenStoreProvider = Provider<TokenStore>((ref) => SecureTokenStore());
@@ -53,3 +54,5 @@ final pendingScanStoreProvider = Provider<PendingScanStore>((ref) => FilePending
 final journalRepositoryProvider = Provider<JournalRepository>((ref) => ApiJournalRepository(ref.watch(apiClientProvider)));
 
 final locationSourceProvider = Provider<LocationSource>((ref) => DeviceLocationSource());
+
+final sharerProvider = Provider<Sharer>((ref) => SystemSharer());

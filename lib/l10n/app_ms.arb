@@ -179,5 +179,18 @@
   "noDetailsYet": "Belum ada butiran. Tambah lokasi, waktu dan peralatan yang digunakan.",
   "scanTypeCaught": "Saya tangkap",
   "scanTypeSeen": "Saya nampak",
-  "photoNotAvailable": "Tiada gambar untuk rekod ini"
+  "photoNotAvailable": "Tiada gambar untuk rekod ini",
+  "shareTitle": "Kongsi",
+  "shareButton": "Kongsi ke Instagram & lain-lain",
+  "shareStory": "Story",
+  "sharePost": "Post",
+  "shareStyleCard": "Kad",
+  "shareStylePhoto": "Gambar",
+  "shareNewSpecies": "SPESIES BARU!",
+  "shareCollected": "DIKUMPUL",
+  "shareFooter": "Direkod dengan FishDex",
+  "shareCaption": "{name} saya di FishDex 🎣 #FishDex #MancingMalaysia",
+  "sharePlaceHidden": "Lokasi port anda disembunyikan. Tekan Lokasi untuk tunjuk.",
+  "shareFailed": "Gagal hasilkan gambar. Cuba lagi.",
+  "share": "Kongsi"
 }
