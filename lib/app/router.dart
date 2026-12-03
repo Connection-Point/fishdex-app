@@ -9,6 +9,8 @@ import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/register_screen.dart';
 import '../features/catalogue/presentation/species_detail_screen.dart';
 import '../features/catalogue/presentation/species_list_screen.dart';
+import '../features/dex/presentation/dex_card_screen.dart';
+import '../features/dex/presentation/dex_screen.dart';
 import '../features/journal/presentation/entry_detail_screen.dart';
 import '../features/journal/presentation/entry_edit_screen.dart';
 import '../features/journal/presentation/journal_screen.dart';
@@ -21,7 +23,6 @@ import '../features/scan/presentation/scan_result_screen.dart';
 import '../features/share/share_models.dart';
 import '../features/share/share_screen.dart';
 import '../features/shell/home_shell.dart';
-import '../features/shell/placeholder_screens.dart';
 
 /// Whether the startup logo intro plays (tests turn it off).
 final introEnabledProvider = Provider<bool>((ref) => true);
@@ -101,7 +102,28 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => HomeShell(shell: shell),
         branches: [
           StatefulShellBranch(
-            routes: [GoRoute(path: '/dex', builder: (_, _) => const DexPlaceholderScreen())],
+            routes: [
+              GoRoute(
+                path: '/dex',
+                builder: (_, _) => const DexScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':speciesId',
+                    builder: (_, state) => DexCardScreen(speciesId: state.pathParameters['speciesId']!),
+                    routes: [
+                      GoRoute(
+                        path: 'entry/:id',
+                        builder: (_, state) => EntryDetailScreen(entryId: state.pathParameters['id']!),
+                      ),
+                      GoRoute(
+                        path: 'info',
+                        builder: (_, state) => SpeciesDetailScreen(speciesId: state.pathParameters['speciesId']!),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
           ),
           StatefulShellBranch(
             routes: [GoRoute(path: '/scan', builder: (_, _) => const ScanHomeScreen())],

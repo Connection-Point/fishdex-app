@@ -600,4 +600,84 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get share => 'Kongsi';
+
+  @override
+  String dexCollectedOf(int collected, int total) {
+    return '$collected / $total dikumpul';
+  }
+
+  @override
+  String dexProgressDetail(int seen, int missing) {
+    return '$seen dilihat · $missing belum dijumpai';
+  }
+
+  @override
+  String get dexFilterCollected => 'Dikumpul';
+
+  @override
+  String get dexFilterSeen => 'Dilihat';
+
+  @override
+  String get dexFilterMissing => 'Belum jumpa';
+
+  @override
+  String get dexNew => 'BARU';
+
+  @override
+  String get dexEmptyFilter => 'Belum ada kad di sini.';
+
+  @override
+  String dexUnseenHint(String number, String family) {
+    return 'Kad #$number masih misteri. Ia ikan daripada famili $family. Teruskan memancing!';
+  }
+
+  @override
+  String dexUnseenHintNoFamily(String number) {
+    return 'Kad #$number masih misteri. Teruskan memancing!';
+  }
+
+  @override
+  String get dexSeenHint => 'Anda pernah jumpa ikan ini tetapi melepaskannya. Tangkap seekor dan pilih Kumpul untuk dapatkan kad.';
+
+  @override
+  String get dexPersonalBest => 'Rekod peribadi';
+
+  @override
+  String get dexHeaviest => 'Paling berat';
+
+  @override
+  String get dexLongest => 'Paling panjang';
+
+  @override
+  String get dexTimesCollected => 'Dikumpul';
+
+  @override
+  String get dexTimesReleased => 'Dilepaskan';
+
+  @override
+  String get dexTimesTotal => 'Pertemuan';
+
+  @override
+  String get dexFirstCollected => 'Pertama dikumpul';
+
+  @override
+  String get dexFirstSeen => 'Pertama dilihat';
+
+  @override
+  String get dexYourCatches => 'Tangkapan anda';
+
+  @override
+  String get dexViewInCatalogue => 'Info spesies';
+
+  @override
+  String get dexFavorite => 'Kegemaran';
+
+  @override
+  String get dexUnfavorite => 'Buang kegemaran';
+
+  @override
+  String get dexTiltHint => 'Seret kad untuk condongkannya';
+
+  @override
+  String get dexNoBestYet => 'Tambah berat atau panjang dalam jurnal untuk menjejak rekod peribadi.';
 }

@@ -9,6 +9,7 @@ import '../../../design_system/tokens.dart';
 import '../../../design_system/widgets/rarity_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/catalogue_providers.dart';
+import '../../dex/dex_providers.dart';
 import '../../journal/journal_providers.dart';
 import '../data/scan_models.dart';
 import '../scan_controller.dart';
@@ -135,6 +136,7 @@ class _DecisionScreenState extends ConsumerState<DecisionScreen> {
       ref
         ..invalidate(speciesListProvider) // dex/catalogue states changed
         ..invalidate(journalListProvider)
+        ..invalidate(dexBinderProvider)
         ..invalidate(recentScansProvider);
       if (!mounted) return;
 

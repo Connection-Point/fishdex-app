@@ -1249,6 +1249,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share'**
   String get share;
+
+  /// No description provided for @dexCollectedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{collected} / {total} collected'**
+  String dexCollectedOf(int collected, int total);
+
+  /// No description provided for @dexProgressDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{seen} seen · {missing} still to find'**
+  String dexProgressDetail(int seen, int missing);
+
+  /// No description provided for @dexFilterCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get dexFilterCollected;
+
+  /// No description provided for @dexFilterSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get dexFilterSeen;
+
+  /// No description provided for @dexFilterMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get dexFilterMissing;
+
+  /// No description provided for @dexNew.
+  ///
+  /// In en, this message translates to:
+  /// **'NEW'**
+  String get dexNew;
+
+  /// No description provided for @dexEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards here yet.'**
+  String get dexEmptyFilter;
+
+  /// No description provided for @dexUnseenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Card #{number} is still a mystery. It\'s a fish from the {family} family. Keep fishing!'**
+  String dexUnseenHint(String number, String family);
+
+  /// No description provided for @dexUnseenHintNoFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Card #{number} is still a mystery. Keep fishing!'**
+  String dexUnseenHintNoFamily(String number);
+
+  /// No description provided for @dexSeenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve met this fish but released it. Catch one and choose Collect to get the card.'**
+  String get dexSeenHint;
+
+  /// No description provided for @dexPersonalBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal best'**
+  String get dexPersonalBest;
+
+  /// No description provided for @dexHeaviest.
+  ///
+  /// In en, this message translates to:
+  /// **'Heaviest'**
+  String get dexHeaviest;
+
+  /// No description provided for @dexLongest.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest'**
+  String get dexLongest;
+
+  /// No description provided for @dexTimesCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get dexTimesCollected;
+
+  /// No description provided for @dexTimesReleased.
+  ///
+  /// In en, this message translates to:
+  /// **'Released'**
+  String get dexTimesReleased;
+
+  /// No description provided for @dexTimesTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Encounters'**
+  String get dexTimesTotal;
+
+  /// No description provided for @dexFirstCollected.
+  ///
+  /// In en, this message translates to:
+  /// **'First collected'**
+  String get dexFirstCollected;
+
+  /// No description provided for @dexFirstSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'First seen'**
+  String get dexFirstSeen;
+
+  /// No description provided for @dexYourCatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Your catches'**
+  String get dexYourCatches;
+
+  /// No description provided for @dexViewInCatalogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Species info'**
+  String get dexViewInCatalogue;
+
+  /// No description provided for @dexFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourite'**
+  String get dexFavorite;
+
+  /// No description provided for @dexUnfavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove favourite'**
+  String get dexUnfavorite;
+
+  /// No description provided for @dexTiltHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the card to tilt it'**
+  String get dexTiltHint;
+
+  /// No description provided for @dexNoBestYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add weight or length in the journal to track your personal best.'**
+  String get dexNoBestYet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

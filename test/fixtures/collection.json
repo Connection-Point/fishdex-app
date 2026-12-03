@@ -1,0 +1,587 @@
+{
+    "data": [
+        {
+            "card": {
+                "id": "01M8XYTVYJ6J4J6C145ZCFTT5Q",
+                "set": "MY-S1",
+                "number": "001",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXXGCT8YMJTZV2134JF",
+                "family": "Anabantidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYK82HQ8PCVT7VZ889Z",
+                "set": "MY-S1",
+                "number": "002",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXA0PE7RJX9JMXQXFFQ",
+                "family": "Bagridae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYK82HQ8PCVT7VZ88A0",
+                "set": "MY-S1",
+                "number": "003",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVY5HG0Y3SQAP6A6YHZ1",
+                "family": "Butidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYMPD4SKSZQMW2WNBVD",
+                "set": "MY-S1",
+                "number": "004",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVWYVKYZQSDCKZ5CB9NG",
+                "family": "Channidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYMPD4SKSZQMW2WNBVE",
+                "set": "MY-S1",
+                "number": "005",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "collected",
+            "rarity": {
+                "code": "rare",
+                "name": "Rare",
+                "sort_order": 3,
+                "color": "#2D7FF9",
+                "foil": "holo",
+                "reveal_animation": "rare"
+            },
+            "species": {
+                "id": "01M8XYTVWH863TG1CESK50CFS0",
+                "scientific_name": "Channa micropeltes",
+                "names": {
+                    "en": "Giant snakehead",
+                    "ms": "Toman"
+                },
+                "family": "Channidae",
+                "water_types": [
+                    "freshwater"
+                ],
+                "rarity": {
+                    "code": "rare",
+                    "name": "Rare",
+                    "sort_order": 3,
+                    "color": "#2D7FF9",
+                    "foil": "holo",
+                    "reveal_animation": "rare"
+                },
+                "thumbnail_url": null,
+                "card": null,
+                "user_state": "collected"
+            },
+            "collection": {
+                "state": "collected",
+                "encounter_count": 1,
+                "collected_count": 1,
+                "released_count": 0,
+                "first_seen_at": "2026-12-03T12:37:26+00:00",
+                "first_collected_at": "2026-12-03T12:42:27+00:00",
+                "best_length_cm": 71,
+                "best_weight_kg": 4.25,
+                "is_favorite": false,
+                "rarity_at_collection": {
+                    "code": "rare",
+                    "name": "Rare",
+                    "sort_order": 3,
+                    "color": "#2D7FF9",
+                    "foil": "holo",
+                    "reveal_animation": "rare"
+                },
+                "cover": []
+            }
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYNMKVWS0N414510HMM",
+                "set": "MY-S1",
+                "number": "006",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "seen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVWVNS0MFA781Z8GSG7D",
+                "scientific_name": "Channa striata",
+                "names": {
+                    "en": "Striped snakehead",
+                    "ms": "Haruan"
+                },
+                "family": "Channidae",
+                "water_types": [
+                    "freshwater"
+                ],
+                "rarity": {
+                    "code": "common",
+                    "name": "Common",
+                    "sort_order": 1,
+                    "color": "#9AA5B1",
+                    "foil": "none",
+                    "reveal_animation": "standard"
+                },
+                "thumbnail_url": null,
+                "card": null,
+                "user_state": "seen"
+            },
+            "collection": {
+                "state": "seen",
+                "encounter_count": 1,
+                "collected_count": 0,
+                "released_count": 1,
+                "first_seen_at": "2026-12-03T12:37:27+00:00",
+                "first_collected_at": null,
+                "best_length_cm": null,
+                "best_weight_kg": null,
+                "is_favorite": false,
+                "rarity_at_collection": null,
+                "cover": []
+            }
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYNMKVWS0N414510HMN",
+                "set": "MY-S1",
+                "number": "007",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXCYXZZED1V9M5Q4MGE",
+                "family": "Cichlidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYPR4J2DAM19XQ3HCCN",
+                "set": "MY-S1",
+                "number": "008",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXED42EG0YCDVXYF6VT",
+                "family": "Clariidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYPR4J2DAM19XQ3HCCP",
+                "set": "MY-S1",
+                "number": "009",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVX5DNR4T2R9104HT64G",
+                "family": "Cyprinidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYQ8FJAS4A3ZHW8AHAD",
+                "set": "MY-S1",
+                "number": "010",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVX3ZH1NBG5MZ1F4AK19",
+                "family": "Cyprinidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYQ8FJAS4A3ZHW8AHAE",
+                "set": "MY-S1",
+                "number": "011",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVY83SYAH8STZSQ66FW6",
+                "family": "Cyprinidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYRE2NK55D4FM83F485",
+                "set": "MY-S1",
+                "number": "012",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "legendary",
+                "name": "Legendary",
+                "sort_order": 5,
+                "color": "#F5B700",
+                "foil": "aurora",
+                "reveal_animation": "legendary"
+            },
+            "species": {
+                "id": "01M8XYTVX0E4CH13W9DWDSDDND",
+                "family": "Cyprinidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYSR1SXMGDZFD3RQHY6",
+                "set": "MY-S1",
+                "number": "013",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXHFMFWH30HGTCN8159",
+                "family": "Latidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYSR1SXMGDZFD3RQHY7",
+                "set": "MY-S1",
+                "number": "014",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "rare",
+                "name": "Rare",
+                "sort_order": 3,
+                "color": "#2D7FF9",
+                "foil": "holo",
+                "reveal_animation": "rare"
+            },
+            "species": {
+                "id": "01M8XYTVXPXE8RT6GHRPXQS4PZ",
+                "family": "Lutjanidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYTCJ82EETTP0RTXJSY",
+                "set": "MY-S1",
+                "number": "015",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVY07EVH6W7PK67X5YNQ",
+                "family": "Osphronemidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYTCJ82EETTP0RTXJSZ",
+                "set": "MY-S1",
+                "number": "016",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVX70Q7BTTM8P4D7WPCB",
+                "family": "Pangasiidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYVS8KVSVG8154S2Y23",
+                "set": "MY-S1",
+                "number": "017",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXSZ0YFSC92631CKTT5",
+                "family": "Scombridae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYWGG2ZZWV3W4RVJRE2",
+                "set": "MY-S1",
+                "number": "018",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVXVZ6BXXNGQXHFAZZX7",
+                "family": "Scombridae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYWGG2ZZWV3W4RVJRE3",
+                "set": "MY-S1",
+                "number": "019",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "rare",
+                "name": "Rare",
+                "sort_order": 3,
+                "color": "#2D7FF9",
+                "foil": "holo",
+                "reveal_animation": "rare"
+            },
+            "species": {
+                "id": "01M8XYTVXKWE2HTAXX2TXK9WTT",
+                "family": "Serranidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYXK3VZDENDM2YR3K9V",
+                "set": "MY-S1",
+                "number": "020",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "uncommon",
+                "name": "Uncommon",
+                "sort_order": 2,
+                "color": "#2FBF71",
+                "foil": "sheen",
+                "reveal_animation": "standard"
+            },
+            "species": {
+                "id": "01M8XYTVY27K5S8DY6D769RPDR",
+                "family": "Synbranchidae"
+            },
+            "collection": null
+        },
+        {
+            "card": {
+                "id": "01M8XYTVYYJD5WXQBTQPJBDNJT",
+                "set": "MY-S1",
+                "number": "021",
+                "variant": "standard",
+                "art_url": null,
+                "attributes": null
+            },
+            "state": "unseen",
+            "rarity": {
+                "code": "rare",
+                "name": "Rare",
+                "sort_order": 3,
+                "color": "#2D7FF9",
+                "foil": "holo",
+                "reveal_animation": "rare"
+            },
+            "species": {
+                "id": "01M8XYTVYB30YE5F9110H7DJTV",
+                "family": "Cichlidae"
+            },
+            "collection": null
+        }
+    ],
+    "meta": {
+        "set": {
+            "id": "01M8XYTVYGDGPN7HPBDD5CWBC1",
+            "code": "MY-S1",
+            "name": "Malaysia — Series 1"
+        },
+        "total": 21,
+        "collected": 1,
+        "seen": 1
+    }
+}

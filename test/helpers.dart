@@ -12,6 +12,9 @@ import 'package:fishdex/features/auth/data/auth_repository.dart';
 import 'package:fishdex/features/auth/data/google_auth.dart';
 import 'package:fishdex/features/catalogue/data/catalogue_repository.dart';
 import 'package:fishdex/features/catalogue/data/species.dart';
+import 'package:fishdex/features/dex/data/dex_models.dart';
+import 'package:fishdex/features/dex/data/dex_repository.dart';
+import 'package:fishdex/features/dex/data/dex_seen_store.dart';
 import 'package:fishdex/features/journal/data/journal_models.dart';
 import 'package:fishdex/features/journal/data/journal_repository.dart';
 import 'package:fishdex/features/journal/data/location_source.dart';
@@ -289,6 +292,59 @@ class FakeLocationSource implements LocationSource {
   }
 }
 
+/// Binder from the captured /collection fixture: #005 Giant snakehead collected, #006 Striped snakehead seen.
+class FakeDexRepository implements DexRepository {
+  FakeDexRepository({this.empty = false});
+
+  final bool empty;
+  final favorites = <String, bool>{};
+
+  @override
+  Future<DexPage> binder() async {
+    final body = fixture('collection');
+    if (empty) {
+      final data = (body['data'] as List).cast<Map<String, dynamic>>().map((i) => {...i, 'state': 'unseen', 'collection': null}).toList();
+      return DexPage.fromJson({
+        ...body,
+        'data': data,
+        'meta': {...body['meta'] as Map<String, dynamic>, 'collected': 0, 'seen': 0},
+      });
+    }
+    final data = (body['data'] as List).cast<Map<String, dynamic>>().map((i) {
+      final id = (i['species'] as Map)['id'];
+      final fav = favorites[id];
+      if (fav == null || i['collection'] == null) return i;
+      return {
+        ...i,
+        'collection': {...i['collection'] as Map<String, dynamic>, 'is_favorite': fav},
+      };
+    }).toList();
+    return DexPage.fromJson({...body, 'data': data});
+  }
+
+  @override
+  Future<DexCardDetail> card(String speciesId) async {
+    for (final name in ['collection_entry', 'collection_seen_entry']) {
+      final data = fixture(name)['data'] as Map<String, dynamic>;
+      if ((data['species'] as Map)['id'] == speciesId) {
+        final fav = favorites[speciesId];
+        return DexCardDetail.fromJson(
+          fav == null
+              ? data
+              : {
+                  ...data,
+                  'collection': {...data['collection'] as Map<String, dynamic>, 'is_favorite': fav},
+                },
+        );
+      }
+    }
+    throw StateError('unknown species $speciesId');
+  }
+
+  @override
+  Future<void> setFavorite(String speciesId, bool favorite) async => favorites[speciesId] = favorite;
+}
+
 class FakeSharer implements Sharer {
   final shared = <Uint8List>[];
   final texts = <String>[];
@@ -311,6 +367,8 @@ Future<void> pumpApp(
   JournalRepository? journal,
   LocationSource? location,
   Sharer? sharer,
+  DexRepository? dex,
+  DexSeenStore? dexSeen,
   bool intro = false,
   bool settle = true,
 }) async {
@@ -336,6 +394,8 @@ Future<void> pumpApp(
         journalRepositoryProvider.overrideWithValue(journal ?? FakeJournalRepository()),
         locationSourceProvider.overrideWithValue(location ?? FakeLocationSource()),
         sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
+        dexRepositoryProvider.overrideWithValue(dex ?? FakeDexRepository()),
+        dexSeenStoreProvider.overrideWithValue(dexSeen ?? MemoryDexSeenStore()),
       ],
       child: const FishDexApp(),
     ),

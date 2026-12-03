@@ -8,6 +8,7 @@ import '../../../core/api/api_exception.dart';
 import '../../../design_system/tokens.dart';
 import '../../../design_system/widgets/feedback.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../dex/dex_providers.dart';
 import '../data/journal_models.dart';
 import '../data/location_source.dart';
 import '../journal_providers.dart';
@@ -145,7 +146,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
       ref
         ..invalidate(journalEntryProvider(id))
         ..invalidate(journalListProvider)
-        ..invalidate(gearSuggestionsProvider);
+        ..invalidate(gearSuggestionsProvider)
+        ..invalidate(dexBinderProvider)
+        ..invalidate(dexCardProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.saved)));
       if (context.canPop()) {

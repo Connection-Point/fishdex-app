@@ -600,4 +600,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get share => 'Share';
+
+  @override
+  String dexCollectedOf(int collected, int total) {
+    return '$collected / $total collected';
+  }
+
+  @override
+  String dexProgressDetail(int seen, int missing) {
+    return '$seen seen · $missing still to find';
+  }
+
+  @override
+  String get dexFilterCollected => 'Collected';
+
+  @override
+  String get dexFilterSeen => 'Seen';
+
+  @override
+  String get dexFilterMissing => 'Missing';
+
+  @override
+  String get dexNew => 'NEW';
+
+  @override
+  String get dexEmptyFilter => 'No cards here yet.';
+
+  @override
+  String dexUnseenHint(String number, String family) {
+    return 'Card #$number is still a mystery. It\'s a fish from the $family family. Keep fishing!';
+  }
+
+  @override
+  String dexUnseenHintNoFamily(String number) {
+    return 'Card #$number is still a mystery. Keep fishing!';
+  }
+
+  @override
+  String get dexSeenHint => 'You\'ve met this fish but released it. Catch one and choose Collect to get the card.';
+
+  @override
+  String get dexPersonalBest => 'Personal best';
+
+  @override
+  String get dexHeaviest => 'Heaviest';
+
+  @override
+  String get dexLongest => 'Longest';
+
+  @override
+  String get dexTimesCollected => 'Collected';
+
+  @override
+  String get dexTimesReleased => 'Released';
+
+  @override
+  String get dexTimesTotal => 'Encounters';
+
+  @override
+  String get dexFirstCollected => 'First collected';
+
+  @override
+  String get dexFirstSeen => 'First seen';
+
+  @override
+  String get dexYourCatches => 'Your catches';
+
+  @override
+  String get dexViewInCatalogue => 'Species info';
+
+  @override
+  String get dexFavorite => 'Favourite';
+
+  @override
+  String get dexUnfavorite => 'Remove favourite';
+
+  @override
+  String get dexTiltHint => 'Drag the card to tilt it';
+
+  @override
+  String get dexNoBestYet => 'Add weight or length in the journal to track your personal best.';
 }

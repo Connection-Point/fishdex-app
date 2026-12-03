@@ -11,6 +11,7 @@ import '../../../design_system/widgets/fish_card_view.dart';
 import '../../../design_system/widgets/rarity_badge.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../catalogue/data/species.dart';
+import '../../dex/dex_providers.dart';
 import '../../journal/journal_providers.dart';
 import '../data/scan_models.dart';
 import '../scan_controller.dart';
@@ -219,7 +220,8 @@ class _ScanResultScreenState extends ConsumerState<ScanResultScreen> {
           .confirm(widget.scanId, choice, idempotencyKey: _keys.forAction('confirm:${choice.toJson()}'));
       ref
         ..invalidate(recentScansProvider)
-        ..invalidate(journalListProvider);
+        ..invalidate(journalListProvider)
+        ..invalidate(dexBinderProvider);
       if (mounted) context.pushReplacement('/scan-decide', extra: result.encounter);
     } on ApiException catch (e) {
       if (!mounted) return;

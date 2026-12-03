@@ -1,0 +1,102 @@
+{
+    "data": {
+        "species": {
+            "id": "01M8XYTVWVNS0MFA781Z8GSG7D",
+            "scientific_name": "Channa striata",
+            "names": {
+                "en": "Striped snakehead",
+                "ms": "Haruan"
+            },
+            "family": "Channidae",
+            "water_types": [
+                "freshwater"
+            ],
+            "rarity": {
+                "code": "common",
+                "name": "Common",
+                "sort_order": 1,
+                "color": "#9AA5B1",
+                "foil": "none",
+                "reveal_animation": "standard"
+            },
+            "thumbnail_url": null,
+            "card": null,
+            "user_state": "seen"
+        },
+        "card": {
+            "id": "01M8XYTVYNMKVWS0N414510HMM",
+            "set": "MY-S1",
+            "number": "006",
+            "variant": "standard",
+            "art_url": null,
+            "attributes": null
+        },
+        "collection": {
+            "state": "seen",
+            "encounter_count": 1,
+            "collected_count": 0,
+            "released_count": 1,
+            "first_seen_at": "2026-12-03T12:37:27+00:00",
+            "first_collected_at": null,
+            "best_length_cm": null,
+            "best_weight_kg": null,
+            "is_favorite": false,
+            "rarity_at_collection": null,
+            "cover": []
+        },
+        "encounters": [
+            {
+                "id": "01M8XYTXVHETVPNCVXETDS8NGY",
+                "status": "confirmed",
+                "species": {
+                    "id": "01M8XYTVWVNS0MFA781Z8GSG7D",
+                    "scientific_name": "Channa striata",
+                    "names": {
+                        "en": "Striped snakehead",
+                        "ms": "Haruan"
+                    },
+                    "family": null,
+                    "water_types": [
+                        "freshwater"
+                    ],
+                    "rarity": {
+                        "code": "common",
+                        "name": "Common",
+                        "sort_order": 1,
+                        "color": "#9AA5B1",
+                        "foil": "none",
+                        "reveal_animation": "standard"
+                    },
+                    "thumbnail_url": null,
+                    "card": null,
+                    "user_state": null
+                },
+                "identification_source": "ai_confirmed",
+                "is_verified": true,
+                "confidence_band": "high",
+                "decision": "release",
+                "collect_eligible": true,
+                "encounter_type": "catch",
+                "physical_outcome": null,
+                "caught_at": "2026-12-03T12:37:27+00:00",
+                "time_of_day": "night",
+                "location_name": null,
+                "length_cm": null,
+                "weight_kg": null,
+                "method": null,
+                "region": null,
+                "trip_id": null,
+                "photo": {
+                    "thumb": {
+                        "url": "http://localhost:8000/u/01M8XYTWBED6FF7C28QS09BFZK/scan/2026/12/01M8XYTXEJR0B6E6GS9F166R95/thumb.webp?expiration=1796323348",
+                        "expires_at": "2026-12-03T18:42:28+00:00"
+                    },
+                    "card": {
+                        "url": "http://localhost:8000/u/01M8XYTWBED6FF7C28QS09BFZK/scan/2026/12/01M8XYTXEJR0B6E6GS9F166R95/card.webp?expiration=1796302648",
+                        "expires_at": "2026-12-03T12:57:28+00:00"
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -6,6 +6,8 @@ import '../features/auth/data/auth_repository.dart';
 import '../features/auth/data/google_auth.dart';
 import '../features/catalogue/data/catalogue_repository.dart';
 import '../features/config/remote_config.dart';
+import '../features/dex/data/dex_repository.dart';
+import '../features/dex/data/dex_seen_store.dart';
 import '../features/journal/data/journal_repository.dart';
 import '../features/journal/data/location_source.dart';
 import '../features/scan/data/pending_scan.dart';
@@ -56,3 +58,7 @@ final journalRepositoryProvider = Provider<JournalRepository>((ref) => ApiJourna
 final locationSourceProvider = Provider<LocationSource>((ref) => DeviceLocationSource());
 
 final sharerProvider = Provider<Sharer>((ref) => SystemSharer());
+
+final dexRepositoryProvider = Provider<DexRepository>((ref) => ApiDexRepository(ref.watch(apiClientProvider)));
+
+final dexSeenStoreProvider = Provider<DexSeenStore>((ref) => FileDexSeenStore());

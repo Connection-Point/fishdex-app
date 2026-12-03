@@ -230,5 +230,66 @@
         "type": "String"
       }
     }
+  },
+  "dexCollectedOf": "{collected} / {total} collected",
+  "dexProgressDetail": "{seen} seen · {missing} still to find",
+  "dexFilterCollected": "Collected",
+  "dexFilterSeen": "Seen",
+  "dexFilterMissing": "Missing",
+  "dexNew": "NEW",
+  "dexEmptyFilter": "No cards here yet.",
+  "dexUnseenHint": "Card #{number} is still a mystery. It's a fish from the {family} family. Keep fishing!",
+  "dexUnseenHintNoFamily": "Card #{number} is still a mystery. Keep fishing!",
+  "dexSeenHint": "You've met this fish but released it. Catch one and choose Collect to get the card.",
+  "dexPersonalBest": "Personal best",
+  "dexHeaviest": "Heaviest",
+  "dexLongest": "Longest",
+  "dexTimesCollected": "Collected",
+  "dexTimesReleased": "Released",
+  "dexTimesTotal": "Encounters",
+  "dexFirstCollected": "First collected",
+  "dexFirstSeen": "First seen",
+  "dexYourCatches": "Your catches",
+  "dexViewInCatalogue": "Species info",
+  "dexFavorite": "Favourite",
+  "dexUnfavorite": "Remove favourite",
+  "dexTiltHint": "Drag the card to tilt it",
+  "dexNoBestYet": "Add weight or length in the journal to track your personal best.",
+  "@dexCollectedOf": {
+    "placeholders": {
+      "collected": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@dexProgressDetail": {
+    "placeholders": {
+      "seen": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "@dexUnseenHint": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "family": {
+        "type": "String"
+      }
+    }
+  },
+  "@dexUnseenHintNoFamily": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
   }
 }
