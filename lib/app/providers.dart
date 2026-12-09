@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/api/api_client.dart';
 import '../core/storage/token_store.dart';
@@ -62,3 +63,9 @@ final sharerProvider = Provider<Sharer>((ref) => SystemSharer());
 final dexRepositoryProvider = Provider<DexRepository>((ref) => ApiDexRepository(ref.watch(apiClientProvider)));
 
 final dexSeenStoreProvider = Provider<DexSeenStore>((ref) => FileDexSeenStore());
+
+/// Opens a web page in the phone's browser. Replaced in tests.
+final urlOpenerProvider = Provider<Future<bool> Function(Uri)>(
+  (ref) =>
+      (uri) => launchUrl(uri, mode: LaunchMode.externalApplication),
+);

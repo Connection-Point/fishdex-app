@@ -680,4 +680,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dexNoBestYet => 'Add weight or length in the journal to track your personal best.';
+
+  @override
+  String get planFree => 'Free';
+
+  @override
+  String get planPremium => 'Premium';
+
+  @override
+  String get premiumTitle => 'FishDex Premium';
+
+  @override
+  String get premiumMonthly => 'Monthly plan';
+
+  @override
+  String get premiumYearly => 'Yearly plan';
+
+  @override
+  String premiumRenews(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String premiumEnds(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get premiumFromWeb => 'Subscribed on the FishDex website. Manage it there.';
+
+  @override
+  String get premiumFromPlay => 'Subscribed with Google Play. Manage it in the Play Store.';
+
+  @override
+  String get premiumGranted => 'Premium for beta testers';
+
+  @override
+  String get premiumPaymentProblem => 'Your last payment didn\'t go through. Please update your payment method where you subscribed.';
+
+  @override
+  String scansLeftToday(int remaining, int limit) {
+    return '$remaining of $limit scans left today';
+  }
+
+  @override
+  String get goPremiumTitle => 'Get FishDex Premium';
+
+  @override
+  String get goPremiumBody => 'More fish scans every day. Opens the FishDex website.';
+
+  @override
+  String get premiumOpenWeb => 'Tap to manage on the FishDex website.';
+
+  @override
+  String get linkOpenFailed => 'Couldn\'t open the browser.';
 }

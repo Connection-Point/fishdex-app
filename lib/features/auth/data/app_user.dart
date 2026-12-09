@@ -12,6 +12,41 @@ class ScanQuota {
       ScanQuota(limit: j.integer('limit'), used: j.integer('used'), remaining: j.integer('remaining'), resetsAt: j.date('resets_at'));
 }
 
+/// Where Premium comes from and until when. Null when the user never subscribed
+/// (Premium can also be given by an admin, e.g. to beta testers).
+class PremiumInfo {
+  const PremiumInfo({
+    required this.source,
+    required this.status,
+    required this.active,
+    this.interval,
+    this.currentPeriodEnd,
+    this.cancelAtPeriodEnd = false,
+  });
+
+  /// `stripe` (bought on the FishDex website) or `google_play`.
+  final String source;
+  final String status;
+  final bool active;
+
+  /// `month` or `year`.
+  final String? interval;
+  final DateTime? currentPeriodEnd;
+  final bool cancelAtPeriodEnd;
+
+  /// Renewal failed; the store is retrying.
+  bool get paymentProblem => status == 'past_due';
+
+  factory PremiumInfo.fromJson(Json j) => PremiumInfo(
+    source: j.str('source'),
+    status: j.str('status'),
+    active: j.boolean('active'),
+    interval: j.strOrNull('interval'),
+    currentPeriodEnd: j.date('current_period_end'),
+    cancelAtPeriodEnd: j.boolean('cancel_at_period_end'),
+  );
+}
+
 class AppUser {
   const AppUser({
     required this.id,
@@ -26,6 +61,7 @@ class AppUser {
     this.homeRegion,
     this.avatarUrl,
     this.scanQuota,
+    this.premium,
   });
 
   final String id;
@@ -40,6 +76,9 @@ class AppUser {
   final bool betaAiConsent;
   final String? avatarUrl;
   final ScanQuota? scanQuota;
+  final PremiumInfo? premium;
+
+  bool get isPremium => plan == 'premium';
 
   factory AppUser.fromJson(Json j) => AppUser(
     id: j.str('id'),
@@ -54,5 +93,6 @@ class AppUser {
     betaAiConsent: j.boolean('beta_ai_consent'),
     avatarUrl: j.obj('avatar')?.strOrNull('url'),
     scanQuota: j.obj('scan_quota') == null ? null : ScanQuota.fromJson(j.obj('scan_quota')!),
+    premium: j.obj('premium') == null ? null : PremiumInfo.fromJson(j.obj('premium')!),
   );
 }

@@ -1393,6 +1393,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add weight or length in the journal to track your personal best.'**
   String get dexNoBestYet;
+
+  /// No description provided for @planFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get planFree;
+
+  /// No description provided for @planPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get planPremium;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'FishDex Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly plan'**
+  String get premiumMonthly;
+
+  /// No description provided for @premiumYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly plan'**
+  String get premiumYearly;
+
+  /// No description provided for @premiumRenews.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String premiumRenews(String date);
+
+  /// No description provided for @premiumEnds.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String premiumEnds(String date);
+
+  /// No description provided for @premiumFromWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribed on the FishDex website. Manage it there.'**
+  String get premiumFromWeb;
+
+  /// No description provided for @premiumFromPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribed with Google Play. Manage it in the Play Store.'**
+  String get premiumFromPlay;
+
+  /// No description provided for @premiumGranted.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium for beta testers'**
+  String get premiumGranted;
+
+  /// No description provided for @premiumPaymentProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last payment didn\'t go through. Please update your payment method where you subscribed.'**
+  String get premiumPaymentProblem;
+
+  /// No description provided for @scansLeftToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} of {limit} scans left today'**
+  String scansLeftToday(int remaining, int limit);
+
+  /// No description provided for @goPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get FishDex Premium'**
+  String get goPremiumTitle;
+
+  /// No description provided for @goPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'More fish scans every day. Opens the FishDex website.'**
+  String get goPremiumBody;
+
+  /// No description provided for @premiumOpenWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to manage on the FishDex website.'**
+  String get premiumOpenWeb;
+
+  /// No description provided for @linkOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the browser.'**
+  String get linkOpenFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

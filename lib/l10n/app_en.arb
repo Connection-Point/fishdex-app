@@ -291,5 +291,45 @@
         "type": "String"
       }
     }
-  }
+  },
+  "planFree": "Free",
+  "planPremium": "Premium",
+  "premiumTitle": "FishDex Premium",
+  "premiumMonthly": "Monthly plan",
+  "premiumYearly": "Yearly plan",
+  "premiumRenews": "Renews on {date}",
+  "premiumEnds": "Ends on {date}",
+  "premiumFromWeb": "Subscribed on the FishDex website. Manage it there.",
+  "premiumFromPlay": "Subscribed with Google Play. Manage it in the Play Store.",
+  "premiumGranted": "Premium for beta testers",
+  "premiumPaymentProblem": "Your last payment didn't go through. Please update your payment method where you subscribed.",
+  "scansLeftToday": "{remaining} of {limit} scans left today",
+  "@premiumRenews": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@premiumEnds": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@scansLeftToday": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "goPremiumTitle": "Get FishDex Premium",
+  "goPremiumBody": "More fish scans every day. Opens the FishDex website.",
+  "premiumOpenWeb": "Tap to manage on the FishDex website.",
+  "linkOpenFailed": "Couldn't open the browser."
 }

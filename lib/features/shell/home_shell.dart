@@ -1,26 +1,45 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../auth/auth_controller.dart';
 
 /// Bottom navigation: FishDex · Scan · Journal · Catalogue · Profile.
 ///
 /// Android back button: pages inside a tab pop first (handled by each tab's own navigator).
 /// On a tab's first page, back returns to the tab you came from, then to FishDex; on FishDex
 /// it asks for a second press before leaving the app.
-class HomeShell extends StatefulWidget {
+class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  State<HomeShell> createState() => _HomeShellState();
+  ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends State<HomeShell> {
+class _HomeShellState extends ConsumerState<HomeShell> {
+  /// Coming back to the app refreshes the profile, so Premium bought on the website and the
+  /// daily scan count show up without signing in again.
+  late final AppLifecycleListener _lifecycle = AppLifecycleListener(onResume: _refreshUser);
+  DateTime _lastRefresh = DateTime.now();
+
+  void _refreshUser() {
+    if (DateTime.now().difference(_lastRefresh) < const Duration(seconds: 30)) return;
+    _lastRefresh = DateTime.now();
+    ref.read(authControllerProvider.notifier).refreshUser().catchError((Object _) {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle; // start listening
+  }
+
   /// Tabs visited before the current one, most recent last (each tab once).
   final _history = <int>[];
   bool _navigatingBack = false;
@@ -47,6 +66,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     _exitArmed?.cancel();
     super.dispose();
   }

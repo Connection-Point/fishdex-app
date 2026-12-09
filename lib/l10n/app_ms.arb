@@ -216,5 +216,21 @@
   "dexFavorite": "Kegemaran",
   "dexUnfavorite": "Buang kegemaran",
   "dexTiltHint": "Seret kad untuk condongkannya",
-  "dexNoBestYet": "Tambah berat atau panjang dalam jurnal untuk menjejak rekod peribadi."
+  "dexNoBestYet": "Tambah berat atau panjang dalam jurnal untuk menjejak rekod peribadi.",
+  "planFree": "Percuma",
+  "planPremium": "Premium",
+  "premiumTitle": "FishDex Premium",
+  "premiumMonthly": "Pelan bulanan",
+  "premiumYearly": "Pelan tahunan",
+  "premiumRenews": "Diperbaharui pada {date}",
+  "premiumEnds": "Tamat pada {date}",
+  "premiumFromWeb": "Dilanggan di laman web FishDex. Urus di sana.",
+  "premiumFromPlay": "Dilanggan melalui Google Play. Urus di Play Store.",
+  "premiumGranted": "Premium untuk penguji beta",
+  "premiumPaymentProblem": "Bayaran terakhir anda tidak berjaya. Sila kemas kini kaedah pembayaran di tempat anda melanggan.",
+  "scansLeftToday": "{remaining} daripada {limit} imbasan lagi hari ini",
+  "goPremiumTitle": "Dapatkan FishDex Premium",
+  "goPremiumBody": "Lebih banyak imbasan ikan setiap hari. Membuka laman web FishDex.",
+  "premiumOpenWeb": "Tekan untuk urus di laman web FishDex.",
+  "linkOpenFailed": "Tidak dapat membuka pelayar."
 }

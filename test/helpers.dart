@@ -30,9 +30,11 @@ import 'package:material_ui/material_ui.dart' show Size;
 /// JSON captured from the real FishDex backend (see test/fixtures/README.md).
 Map<String, dynamic> fixture(String name) => jsonDecode(File('test/fixtures/$name.json').readAsStringSync()) as Map<String, dynamic>;
 
-AppUser fixtureUser({bool consented = false}) {
+AppUser fixtureUser({bool consented = false, String plan = 'free', Map<String, dynamic>? premium}) {
   final json = Map<String, dynamic>.from(fixture('me')['data'] as Map);
   json['beta_ai_consent'] = consented;
+  json['plan'] = plan;
+  json['premium'] = premium;
   return AppUser.fromJson(json);
 }
 
@@ -369,6 +371,7 @@ Future<void> pumpApp(
   Sharer? sharer,
   DexRepository? dex,
   DexSeenStore? dexSeen,
+  List<Uri>? openedUrls,
   bool intro = false,
   bool settle = true,
 }) async {
@@ -394,6 +397,10 @@ Future<void> pumpApp(
         journalRepositoryProvider.overrideWithValue(journal ?? FakeJournalRepository()),
         locationSourceProvider.overrideWithValue(location ?? FakeLocationSource()),
         sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
+        urlOpenerProvider.overrideWithValue((uri) async {
+          openedUrls?.add(uri);
+          return true;
+        }),
         dexRepositoryProvider.overrideWithValue(dex ?? FakeDexRepository()),
         dexSeenStoreProvider.overrideWithValue(dexSeen ?? MemoryDexSeenStore()),
       ],

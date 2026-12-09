@@ -46,9 +46,11 @@ class _ScanHomeScreenState extends ConsumerState<ScanHomeScreen> {
       switch (next) {
         case LaunchAccepted(:final scanId):
           ref.read(scanLauncherProvider.notifier).reset();
+          _refreshQuota();
           context.push('/scan-result/$scanId');
         case LaunchQueued(:final error):
           ref.read(scanLauncherProvider.notifier).reset();
+          if (error.code == 'scan_quota_exceeded') _refreshQuota();
           _snack(_queuedMessage(context, error));
         case LaunchRejected(:final error):
           ref.read(scanLauncherProvider.notifier).reset();
@@ -63,6 +65,9 @@ class _ScanHomeScreenState extends ConsumerState<ScanHomeScreen> {
       body: consented ? const _Scanner(key: Key('scan.enabled')) : const _ConsentGate(),
     );
   }
+
+  /// The scans-left counter comes with the user profile.
+  void _refreshQuota() => ref.read(authControllerProvider.notifier).refreshUser().catchError((Object _) {});
 
   void _snack(String message) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -165,6 +170,33 @@ class _Scanner extends ConsumerWidget {
   }
 }
 
+/// "3 of 5 scans left today", with a Premium mark for subscribers.
+class _QuotaLine extends ConsumerWidget {
+  const _QuotaLine();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(authControllerProvider).user;
+    final q = user?.scanQuota;
+    if (q == null) return const SizedBox.shrink();
+    final empty = q.remaining == 0;
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (user!.isPremium) ...[const Icon(Icons.workspace_premium_rounded, size: 16, color: Color(0xFFF5C451)), const SizedBox(width: 4)],
+        Flexible(
+          child: Text(
+            AppLocalizations.of(context).scansLeftToday(q.remaining, q.limit),
+            key: const Key('scan.quota'),
+            textAlign: TextAlign.center,
+            style: TextStyle(color: empty ? FdColors.coral : FdColors.mist, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _CaptureCard extends ConsumerWidget {
   const _CaptureCard({required this.enabled});
 
@@ -186,6 +218,8 @@ class _CaptureCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const Icon(Icons.center_focus_strong_rounded, size: 56, color: FdColors.glow),
+          const SizedBox(height: FdSpace.sm),
+          const _QuotaLine(),
           const SizedBox(height: FdSpace.md),
           SegmentedButton<String>(
             key: const Key('scan.type'),

@@ -120,6 +120,8 @@ void main() {
     final key = pending.items.single.idempotencyKey;
 
     scans.uploadError = null; // back online
+    await tester.ensureVisible(find.byKey(const Key('scan.syncPending')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('scan.syncPending')));
     await tester.pumpAndSettle();
 

@@ -680,4 +680,58 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get dexNoBestYet => 'Tambah berat atau panjang dalam jurnal untuk menjejak rekod peribadi.';
+
+  @override
+  String get planFree => 'Percuma';
+
+  @override
+  String get planPremium => 'Premium';
+
+  @override
+  String get premiumTitle => 'FishDex Premium';
+
+  @override
+  String get premiumMonthly => 'Pelan bulanan';
+
+  @override
+  String get premiumYearly => 'Pelan tahunan';
+
+  @override
+  String premiumRenews(String date) {
+    return 'Diperbaharui pada $date';
+  }
+
+  @override
+  String premiumEnds(String date) {
+    return 'Tamat pada $date';
+  }
+
+  @override
+  String get premiumFromWeb => 'Dilanggan di laman web FishDex. Urus di sana.';
+
+  @override
+  String get premiumFromPlay => 'Dilanggan melalui Google Play. Urus di Play Store.';
+
+  @override
+  String get premiumGranted => 'Premium untuk penguji beta';
+
+  @override
+  String get premiumPaymentProblem => 'Bayaran terakhir anda tidak berjaya. Sila kemas kini kaedah pembayaran di tempat anda melanggan.';
+
+  @override
+  String scansLeftToday(int remaining, int limit) {
+    return '$remaining daripada $limit imbasan lagi hari ini';
+  }
+
+  @override
+  String get goPremiumTitle => 'Dapatkan FishDex Premium';
+
+  @override
+  String get goPremiumBody => 'Lebih banyak imbasan ikan setiap hari. Membuka laman web FishDex.';
+
+  @override
+  String get premiumOpenWeb => 'Tekan untuk urus di laman web FishDex.';
+
+  @override
+  String get linkOpenFailed => 'Tidak dapat membuka pelayar.';
 }

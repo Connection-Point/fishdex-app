@@ -2,10 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/providers.dart';
+import '../../core/config.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/widgets/feedback.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_controller.dart';
+import 'premium_card.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
@@ -41,7 +43,15 @@ class ProfileScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(user.displayName, style: Theme.of(context).textTheme.titleLarge),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(user.displayName, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleLarge),
+                          ),
+                          const SizedBox(width: FdSpace.sm),
+                          PlanBadge(premium: user.isPremium),
+                        ],
+                      ),
                       Text('@${user.handle}', style: const TextStyle(color: FdColors.mist)),
                       Text(user.email, style: const TextStyle(color: FdColors.mist, fontSize: 13)),
                     ],
@@ -50,6 +60,8 @@ class ProfileScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: FdSpace.xl),
+            if (user.isPremium) ...[PremiumCard(user: user), const SizedBox(height: FdSpace.md)],
+            if (!user.isPremium && AppConfig.webPremiumLink) ...[const GoPremiumCard(), const SizedBox(height: FdSpace.md)],
             if (quota != null)
               Card(
                 child: ListTile(
